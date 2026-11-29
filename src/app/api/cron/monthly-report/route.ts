@@ -1,0 +1,285 @@
+import { NextRequest, NextResponse } from "next/server";
+import { getDb } from "../../../../lib/db";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
+const REPORT_RECIPIENT = "incineratormetal@gmail.com";
+
+type CountRow = { visits: number };
+type CountryRow = { country: string; visits: number };
+type PageRow = { pathname: string; visits: number };
+type DailyRow = { date: string; visits: number };
+type ReferrerRow = { referrer: string; visits: number };
+type DeviceRow = { device: string; visits: number };
+type RecentRow = {
+  pathname: string;
+  country: string;
+  device_type: string | null;
+  referrer: string | null;
+  created_at: string;
+};
+
+function escapeHtml(value: unknown) {
+  return String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}
+
+function tableRows(
+  rows: Array<Record<string, unknown>>,
+  firstKey: string,
+  secondKey: string
+) {
+  if (!rows.length) {
+    return `<tr><td colspan="2" style="padding:12px;color:#888">No data recorded</td></tr>`;
+  }
+
+  return rows
+    .map(
+      (row) => `<tr>
+        <td style="padding:10px 12px;border-bottom:1px solid #292929">${escapeHtml(row[firstKey])}</td>
+        <td style="padding:10px 12px;border-bottom:1px solid #292929;text-align:right;font-weight:700">${Number(row[secondKey] || 0).toLocaleString("en-US")}</td>
+      </tr>`
+    )
+    .join("");
+}
+
+function section(title: string, content: string) {
+  return `<section style="margin:28px 0">
+    <h2 style="margin:0 0 12px;font-size:17px;color:#f4f4f4;font-weight:700">${title}</h2>
+    ${content}
+  </section>`;
+}
+
+function dataTable(
+  rows: Array<Record<string, unknown>>,
+  firstHeading: string,
+  secondHeading: string,
+  firstKey: string,
+  secondKey: string
+) {
+  return `<table role="presentation" style="width:100%;border-collapse:collapse;font-size:13px;color:#ddd">
+    <thead><tr>
+      <th style="padding:10px 12px;text-align:left;color:#999;border-bottom:1px solid #444;font-size:10px;letter-spacing:.08em">${firstHeading}</th>
+      <th style="padding:10px 12px;text-align:right;color:#999;border-bottom:1px solid #444;font-size:10px;letter-spacing:.08em">${secondHeading}</th>
+    </tr></thead>
+    <tbody>${tableRows(rows, firstKey, secondKey)}</tbody>
+  </table>`;
+}
+
+export async function GET(request: NextRequest) {
+  const secret = process.env.CRON_SECRET;
+  const authorization = request.headers.get("authorization");
+
+  if (!secret || authorization !== `Bearer ${secret}`) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  const resendApiKey = process.env.RESEND_API_KEY;
+  const fromEmail = process.env.REPORT_FROM_EMAIL;
+
+  if (!resendApiKey || !fromEmail) {
+    return NextResponse.json(
+      { error: "RESEND_API_KEY and REPORT_FROM_EMAIL must be configured." },
+      { status: 503 }
+    );
+  }
+
+  try {
+    const now = new Date();
+    const start = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, 1));
+    const end = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
+    const startIso = start.toISOString();
+    const endIso = end.toISOString();
+    const periodLabel = start.toLocaleString("en-US", {
+      month: "long",
+      year: "numeric",
+      timeZone: "UTC",
+    });
+
+    const sql = getDb();
+
+    const [
+      totals,
+      countries,
+      pages,
+      daily,
+      referrers,
+      devices,
+      recent,
+    ] = await Promise.all([
+      sql`
+        SELECT COUNT(*)::int AS visits
+        FROM page_views
+        WHERE created_at >= ${startIso}::timestamptz
+          AND created_at < ${endIso}::timestamptz
+      `,
+      sql`
+        SELECT COALESCE(country_code, 'Unknown') AS country, COUNT(*)::int AS visits
+        FROM page_views
+        WHERE created_at >= ${startIso}::timestamptz
+          AND created_at < ${endIso}::timestamptz
+        GROUP BY country_code
+        ORDER BY visits DESC
+      `,
+      sql`
+        SELECT pathname, COUNT(*)::int AS visits
+        FROM page_views
+        WHERE created_at >= ${startIso}::timestamptz
+          AND created_at < ${endIso}::timestamptz
+        GROUP BY pathname
+        ORDER BY visits DESC
+      `,
+      sql`
+        SELECT TO_CHAR(day, 'YYYY-MM-DD') AS date, COALESCE(v.visits, 0)::int AS visits
+        FROM generate_series(
+          ${startIso}::timestamptz,
+          (${endIso}::timestamptz - INTERVAL '1 day'),
+          INTERVAL '1 day'
+        ) AS days(day)
+        LEFT JOIN (
+          SELECT DATE(created_at) AS visit_day, COUNT(*) AS visits
+          FROM page_views
+          WHERE created_at >= ${startIso}::timestamptz
+            AND created_at < ${endIso}::timestamptz
+          GROUP BY DATE(created_at)
+        ) v ON v.visit_day = DATE(day)
+        ORDER BY day
+      `,
+      sql`
+        SELECT COALESCE(referrer, 'Direct / unknown') AS referrer, COUNT(*)::int AS visits
+        FROM page_views
+        WHERE created_at >= ${startIso}::timestamptz
+          AND created_at < ${endIso}::timestamptz
+        GROUP BY referrer
+        ORDER BY visits DESC
+      `,
+      sql`
+        SELECT COALESCE(device_type, 'Unknown') AS device, COUNT(*)::int AS visits
+        FROM page_views
+        WHERE created_at >= ${startIso}::timestamptz
+          AND created_at < ${endIso}::timestamptz
+        GROUP BY device_type
+        ORDER BY visits DESC
+      `,
+      sql`
+        SELECT pathname, COALESCE(country_code, 'Unknown') AS country,
+               device_type, referrer, created_at
+        FROM page_views
+        WHERE created_at >= ${startIso}::timestamptz
+          AND created_at < ${endIso}::timestamptz
+        ORDER BY created_at DESC
+        LIMIT 20
+      `,
+    ]);
+
+    const totalVisits = Number((totals[0] as CountRow | undefined)?.visits || 0);
+    const countryRows = countries as CountryRow[];
+    const pageRows = pages as PageRow[];
+    const dailyRows = daily as DailyRow[];
+    const referrerRows = referrers as ReferrerRow[];
+    const deviceRows = devices as DeviceRow[];
+    const recentRows = recent as RecentRow[];
+
+    const statCard = (label: string, value: string | number) => `
+      <td style="width:33.33%;padding:16px;background:#171717;border:1px solid #303030">
+        <div style="font-size:10px;color:#aaa;letter-spacing:.08em">${label}</div>
+        <div style="margin-top:8px;font-size:25px;line-height:1.1;color:#fff;font-weight:800">${value}</div>
+      </td>`;
+
+    const dailyTable = dataTable(
+      dailyRows as unknown as Array<Record<string, unknown>>,
+      "DATE (UTC)",
+      "PAGE VIEWS",
+      "date",
+      "visits"
+    );
+
+    const recentTable = `<div style="overflow-x:auto">
+      <table role="presentation" style="width:100%;border-collapse:collapse;font-size:12px;color:#ddd">
+        <thead><tr>
+          <th style="padding:10px;text-align:left;color:#999;border-bottom:1px solid #444">PAGE</th>
+          <th style="padding:10px;text-align:left;color:#999;border-bottom:1px solid #444">COUNTRY</th>
+          <th style="padding:10px;text-align:left;color:#999;border-bottom:1px solid #444">DEVICE</th>
+          <th style="padding:10px;text-align:left;color:#999;border-bottom:1px solid #444">TIME (UTC)</th>
+        </tr></thead>
+        <tbody>${recentRows.length ? recentRows.map((item) => `<tr>
+          <td style="padding:9px 10px;border-bottom:1px solid #292929">${escapeHtml(item.pathname)}</td>
+          <td style="padding:9px 10px;border-bottom:1px solid #292929">${escapeHtml(item.country)}</td>
+          <td style="padding:9px 10px;border-bottom:1px solid #292929">${escapeHtml(item.device_type || "Unknown")}</td>
+          <td style="padding:9px 10px;border-bottom:1px solid #292929;white-space:nowrap">${escapeHtml(new Date(item.created_at).toISOString().replace("T", " ").slice(0, 16))}</td>
+        </tr>`).join("") : `<tr><td colspan="4" style="padding:12px;color:#888">No page views recorded</td></tr>`}</tbody>
+      </table>
+    </div>`;
+
+    const html = `<!doctype html>
+      <html><body style="margin:0;padding:28px 12px;background:#090909;font-family:Arial,Helvetica,sans-serif;color:#eee">
+        <main style="max-width:760px;margin:0 auto;padding:28px;background:#101010;border:1px solid #303030">
+          <p style="margin:0;color:#f0444b;font-size:10px;letter-spacing:.18em;font-weight:700">INCINERATOR / PRIVATE AREA</p>
+          <h1 style="margin:12px 0 5px;font-size:28px;color:#fff">Monthly analytics report<span style="color:#f0444b">.</span></h1>
+          <p style="margin:0;color:#aaa;font-size:13px">${escapeHtml(periodLabel)} · Previous calendar month · All times in UTC</p>
+
+          <table role="presentation" style="width:100%;margin-top:24px;border-collapse:separate;border-spacing:6px">
+            <tr>
+              ${statCard("TOTAL PAGE VIEWS", totalVisits.toLocaleString("en-US"))}
+              ${statCard("COUNTRIES", countryRows.filter((row) => row.country !== "Unknown").length)}
+              ${statCard("UNIQUE PAGES", pageRows.length)}
+            </tr>
+          </table>
+
+          ${section("Daily page views", dailyTable)}
+          ${section("Countries", dataTable(countryRows as unknown as Array<Record<string, unknown>>, "COUNTRY", "PAGE VIEWS", "country", "visits"))}
+          ${section("Popular pages", dataTable(pageRows as unknown as Array<Record<string, unknown>>, "PAGE", "PAGE VIEWS", "pathname", "visits"))}
+          ${section("Traffic sources", dataTable(referrerRows as unknown as Array<Record<string, unknown>>, "REFERRER", "PAGE VIEWS", "referrer", "visits"))}
+          ${section("Devices", dataTable(deviceRows as unknown as Array<Record<string, unknown>>, "DEVICE", "PAGE VIEWS", "device", "visits"))}
+          ${section("Recent page views · latest 20 for this month", recentTable)}
+
+          <p style="margin:30px 0 0;padding-top:16px;border-top:1px solid #303030;color:#777;font-size:11px;line-height:1.6">
+            Generated automatically from the INCINERATOR page_views database. Cookie-free analytics; IP addresses and persistent visitor identifiers are not stored.
+          </p>
+        </main>
+      </body></html>`;
+
+    const emailResponse = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${resendApiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from: fromEmail,
+        to: [REPORT_RECIPIENT],
+        subject: `INCINERATOR monthly analytics — ${periodLabel}`,
+        html,
+      }),
+    });
+
+    const emailResult = await emailResponse.json();
+
+    if (!emailResponse.ok) {
+      console.error("Monthly analytics email failed:", emailResult);
+      return NextResponse.json(
+        { error: "The report was generated, but Resend could not send the email." },
+        { status: 502 }
+      );
+    }
+
+    return NextResponse.json({
+      success: true,
+      recipient: REPORT_RECIPIENT,
+      period: periodLabel,
+      totalPageViews: totalVisits,
+      emailId: emailResult.id,
+    });
+  } catch (error) {
+    console.error("Monthly analytics report failed:", error);
+    return NextResponse.json(
+      { error: "Could not generate the monthly analytics report." },
+      { status: 500 }
+    );
+  }
+}

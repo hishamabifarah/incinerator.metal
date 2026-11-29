@@ -842,7 +842,9 @@ select:focus-visible {
 
 .spinning-art {
   position: relative;
+  width: 100%;
   aspect-ratio: 1.22 / 1;
+  align-self: start;
   min-height: 0;
   overflow: hidden;
   display: grid;
@@ -1884,7 +1886,8 @@ select:focus-visible {
   }
 
   .spinning-art {
-    aspect-ratio: 1.22 / 1;
+    width: 100%;
+    aspect-ratio: 1.2 / 1;
   }
 
   .archive-page,
