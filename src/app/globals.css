@@ -4196,3 +4196,10 @@ select:focus-visible {
     opacity: .8;
   }
 }
+
+/* Analytics dashboard additions */
+.admin-hour-bars { gap: 3px; }
+.admin-hour-bars .admin-bar { max-width: 12px; }
+.admin-search-row strong { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+.admin-search-row strong small,
+.admin-list-row .admin-path small { color: #8f8985; font-size: 10px; font-weight: 500; }

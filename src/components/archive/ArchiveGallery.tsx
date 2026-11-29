@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import type { ArchiveImage } from "../../data/archive";
+import { trackAnalyticsEvent } from "../../lib/analytics-client";
 
 type ArchiveGalleryProps = {
   images: ArchiveImage[];
@@ -74,14 +75,22 @@ export default function ArchiveGallery({
     page * IMAGES_PER_PAGE
   );
 
-  const showPrevious = () =>
-    setActiveImage((current) =>
-      current === null ? null : (current - 1 + galleryImages.length) % galleryImages.length
-    );
-  const showNext = () =>
-    setActiveImage((current) =>
-      current === null ? null : (current + 1) % galleryImages.length
-    );
+  const showPrevious = () => {
+    setActiveImage((current) => {
+      if (current === null) return null;
+      const next = (current - 1 + galleryImages.length) % galleryImages.length;
+      trackAnalyticsEvent({ eventType: "gallery_navigation", pathname: window.location.pathname, category: collectionSlug, label: "previous" });
+      return next;
+    });
+  };
+  const showNext = () => {
+    setActiveImage((current) => {
+      if (current === null) return null;
+      const next = (current + 1) % galleryImages.length;
+      trackAnalyticsEvent({ eventType: "gallery_navigation", pathname: window.location.pathname, category: collectionSlug, label: "next" });
+      return next;
+    });
+  };
 
   useEffect(() => {
     if (activeImage === null) return;
@@ -106,10 +115,14 @@ export default function ArchiveGallery({
   if (galleryImages.length === 0) return null;
 
   const selectedImage = activeImage === null ? null : galleryImages[activeImage];
-  const showMobilePrevious = () =>
+  const showMobilePrevious = () => {
     setMobileIndex((current) => (current - 1 + galleryImages.length) % galleryImages.length);
-  const showMobileNext = () =>
+    trackAnalyticsEvent({ eventType: "gallery_navigation", pathname: window.location.pathname, category: collectionSlug, label: "mobile-previous" });
+  };
+  const showMobileNext = () => {
     setMobileIndex((current) => (current + 1) % galleryImages.length);
+    trackAnalyticsEvent({ eventType: "gallery_navigation", pathname: window.location.pathname, category: collectionSlug, label: "mobile-next" });
+  };
   const mobileImage = galleryImages[mobileIndex];
 
   return (
@@ -173,7 +186,7 @@ export default function ArchiveGallery({
               className="archive-gallery-card"
               type="button"
               key={`${image.src}-${imageIndex}`}
-              onClick={() => setActiveImage(imageIndex)}
+              onClick={() => { setActiveImage(imageIndex); trackAnalyticsEvent({ eventType: "gallery_open", pathname: window.location.pathname, category: collectionSlug, label: image.caption }); }}
               aria-label={`View photo: ${image.caption}`}
             >
               <span className="archive-gallery-image-wrap">

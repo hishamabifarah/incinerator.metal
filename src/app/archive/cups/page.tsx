@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowLeft, Coffee, ExternalLink, ImageOff, Search } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
+import { trackAnalyticsEvent } from "../../../lib/analytics-client";
 
 type Cup = {
   filename: string;
@@ -169,6 +170,19 @@ export default function FestivalCupsPage() {
 
   const visibleCups = filteredCups.slice(0, visibleCount);
 
+  useEffect(() => {
+    const normalized = search.trim().replace(/\s+/g, " ").slice(0, 80);
+    if (normalized.length < 2) return;
+    const timer = setTimeout(() => trackAnalyticsEvent({
+      eventType: "archive_search",
+      pathname: "/archive/cups",
+      category: "cups",
+      label: normalized,
+      value: filteredCups.length,
+    }), 600);
+    return () => clearTimeout(timer);
+  }, [search, filteredCups.length]);
+
   return (
     <main className="page-wrap archive-page">
       <Link className="back-link" href="/">
@@ -314,6 +328,7 @@ export default function FestivalCupsPage() {
                       target="_blank"
                       rel="noreferrer"
                       aria-label={`Open image ${cup.filename} in a new tab`}
+                      onClick={() => trackAnalyticsEvent({ eventType: "cup_open", pathname: "/archive/cups", category: "cups", label: `${cup.festivalKey} #${cup.number}` })}
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       {/* <img

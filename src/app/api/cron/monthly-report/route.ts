@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getDb } from "../../../../lib/db";
+import { ensureAnalyticsSchema } from "../../../../lib/analytics-schema";
 
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
 
 const REPORT_RECIPIENT = "incineratormetal@gmail.com";
 
@@ -14,6 +17,9 @@ type RecentRow = {
   pathname: string;
   country: string;
   device_type: string | null;
+  browser_family: string | null;
+  os_family: string | null;
+  screen_category: string | null;
   referrer: string | null;
   created_at: string;
 };
@@ -99,16 +105,12 @@ export async function GET(request: NextRequest) {
       timeZone: "UTC",
     });
 
+    await ensureAnalyticsSchema();
     const sql = getDb();
 
     const [
-      totals,
-      countries,
-      pages,
-      daily,
-      referrers,
-      devices,
-      recent,
+      totals, countries, pages, daily, referrers, devices, recent,
+      engagement, archiveItems, bands, searches, gallery, browsers, systems, screens, hourly, entries, exits, externalLinks, duration,
     ] = await Promise.all([
       sql`
         SELECT COUNT(*)::int AS visits
@@ -140,12 +142,12 @@ export async function GET(request: NextRequest) {
           INTERVAL '1 day'
         ) AS days(day)
         LEFT JOIN (
-          SELECT DATE(created_at) AS visit_day, COUNT(*) AS visits
+          SELECT DATE(created_at AT TIME ZONE 'UTC') AS visit_day, COUNT(*) AS visits
           FROM page_views
           WHERE created_at >= ${startIso}::timestamptz
             AND created_at < ${endIso}::timestamptz
           GROUP BY DATE(created_at)
-        ) v ON v.visit_day = DATE(day)
+        ) v ON v.visit_day = DATE(day AT TIME ZONE 'UTC')
         ORDER BY day
       `,
       sql`
@@ -166,13 +168,25 @@ export async function GET(request: NextRequest) {
       `,
       sql`
         SELECT pathname, COALESCE(country_code, 'Unknown') AS country,
-               device_type, referrer, created_at
+               device_type, browser_family, os_family, screen_category, referrer, created_at
         FROM page_views
         WHERE created_at >= ${startIso}::timestamptz
           AND created_at < ${endIso}::timestamptz
-        ORDER BY created_at DESC
-        LIMIT 20
+        ORDER BY created_at DESC LIMIT 20
       `,
+      sql`SELECT event_type, COUNT(*)::int AS events FROM analytics_events WHERE created_at >= ${startIso}::timestamptz AND created_at < ${endIso}::timestamptz GROUP BY event_type ORDER BY events DESC`,
+      sql`SELECT COALESCE(label, pathname) AS title, COALESCE(category, 'other') AS category, COUNT(*)::int AS views FROM analytics_events WHERE event_type IN ('archive_item_view', 'cup_open') AND created_at >= ${startIso}::timestamptz AND created_at < ${endIso}::timestamptz GROUP BY label, pathname, category ORDER BY views DESC`,
+      sql`SELECT label AS band, COUNT(*)::int AS appearances FROM analytics_events WHERE event_type = 'band_mention_view' AND created_at >= ${startIso}::timestamptz AND created_at < ${endIso}::timestamptz GROUP BY label ORDER BY appearances DESC`,
+      sql`SELECT label AS term, COUNT(*)::int AS searches, COUNT(*) FILTER (WHERE value = 0)::int AS zero_results FROM analytics_events WHERE event_type = 'archive_search' AND created_at >= ${startIso}::timestamptz AND created_at < ${endIso}::timestamptz GROUP BY label ORDER BY searches DESC`,
+      sql`SELECT event_type, COALESCE(label, 'Unlabelled') AS action, COALESCE(category, 'other') AS category, COUNT(*)::int AS events FROM analytics_events WHERE event_type IN ('gallery_open', 'gallery_navigation') AND created_at >= ${startIso}::timestamptz AND created_at < ${endIso}::timestamptz GROUP BY event_type, label, category ORDER BY events DESC`,
+      sql`SELECT COALESCE(browser_family, 'Unknown') AS browser, COUNT(*)::int AS visits FROM page_views WHERE created_at >= ${startIso}::timestamptz AND created_at < ${endIso}::timestamptz GROUP BY browser_family ORDER BY visits DESC`,
+      sql`SELECT COALESCE(os_family, 'Unknown') AS system, COUNT(*)::int AS visits FROM page_views WHERE created_at >= ${startIso}::timestamptz AND created_at < ${endIso}::timestamptz GROUP BY os_family ORDER BY visits DESC`,
+      sql`SELECT COALESCE(screen_category, 'Unknown') AS screen, COUNT(*)::int AS visits FROM page_views WHERE created_at >= ${startIso}::timestamptz AND created_at < ${endIso}::timestamptz GROUP BY screen_category ORDER BY visits DESC`,
+      sql`SELECT EXTRACT(HOUR FROM created_at AT TIME ZONE 'UTC')::int AS hour, COUNT(*)::int AS visits FROM page_views WHERE created_at >= ${startIso}::timestamptz AND created_at < ${endIso}::timestamptz GROUP BY hour ORDER BY hour`,
+      sql`SELECT pathname, COUNT(*)::int AS visits FROM page_views WHERE is_entry = TRUE AND created_at >= ${startIso}::timestamptz AND created_at < ${endIso}::timestamptz GROUP BY pathname ORDER BY visits DESC`,
+      sql`SELECT pathname, COUNT(*)::int AS visits FROM analytics_events WHERE event_type = 'page_exit' AND created_at >= ${startIso}::timestamptz AND created_at < ${endIso}::timestamptz GROUP BY pathname ORDER BY visits DESC`,
+      sql`SELECT label AS hostname, COUNT(*)::int AS clicks FROM analytics_events WHERE event_type = 'external_link_click' AND created_at >= ${startIso}::timestamptz AND created_at < ${endIso}::timestamptz GROUP BY label ORDER BY clicks DESC`,
+      sql`SELECT COALESCE(ROUND(AVG(value))::int, 0) AS average_seconds FROM analytics_events WHERE event_type = 'page_duration' AND value > 0 AND created_at >= ${startIso}::timestamptz AND created_at < ${endIso}::timestamptz`,
     ]);
 
     const totalVisits = Number((totals[0] as CountRow | undefined)?.visits || 0);
@@ -182,6 +196,19 @@ export async function GET(request: NextRequest) {
     const referrerRows = referrers as ReferrerRow[];
     const deviceRows = devices as DeviceRow[];
     const recentRows = recent as RecentRow[];
+    const engagementRows = engagement as Array<Record<string, unknown>>;
+    const archiveRows = archiveItems as Array<Record<string, unknown>>;
+    const bandRows = bands as Array<Record<string, unknown>>;
+    const searchRows = searches as Array<Record<string, unknown>>;
+    const galleryRows = gallery as Array<Record<string, unknown>>;
+    const browserRows = browsers as Array<Record<string, unknown>>;
+    const systemRows = systems as Array<Record<string, unknown>>;
+    const screenRows = screens as Array<Record<string, unknown>>;
+    const hourlyRows = hourly as Array<Record<string, unknown>>;
+    const externalRows = externalLinks as Array<Record<string, unknown>>;
+    const durationSeconds = Number((duration[0] as { average_seconds?: number } | undefined)?.average_seconds || 0);
+    const entryRows = entries as PageRow[];
+    const exitRows = exits as PageRow[];
 
     const statCard = (label: string, value: string | number) => `
       <td style="width:33.33%;padding:16px;background:#171717;border:1px solid #303030">
@@ -203,16 +230,23 @@ export async function GET(request: NextRequest) {
           <th style="padding:10px;text-align:left;color:#999;border-bottom:1px solid #444">PAGE</th>
           <th style="padding:10px;text-align:left;color:#999;border-bottom:1px solid #444">COUNTRY</th>
           <th style="padding:10px;text-align:left;color:#999;border-bottom:1px solid #444">DEVICE</th>
+          <th style="padding:10px;text-align:left;color:#999;border-bottom:1px solid #444">BROWSER / OS</th>
           <th style="padding:10px;text-align:left;color:#999;border-bottom:1px solid #444">TIME (UTC)</th>
         </tr></thead>
         <tbody>${recentRows.length ? recentRows.map((item) => `<tr>
           <td style="padding:9px 10px;border-bottom:1px solid #292929">${escapeHtml(item.pathname)}</td>
           <td style="padding:9px 10px;border-bottom:1px solid #292929">${escapeHtml(item.country)}</td>
           <td style="padding:9px 10px;border-bottom:1px solid #292929">${escapeHtml(item.device_type || "Unknown")}</td>
+          <td style="padding:9px 10px;border-bottom:1px solid #292929">${escapeHtml(item.browser_family || "Unknown")} / ${escapeHtml(item.os_family || "Unknown")}</td>
           <td style="padding:9px 10px;border-bottom:1px solid #292929;white-space:nowrap">${escapeHtml(new Date(item.created_at).toISOString().replace("T", " ").slice(0, 16))}</td>
-        </tr>`).join("") : `<tr><td colspan="4" style="padding:12px;color:#888">No page views recorded</td></tr>`}</tbody>
+        </tr>`).join("") : `<tr><td colspan="5" style="padding:12px;color:#888">No page views recorded</td></tr>`}</tbody>
       </table>
     </div>`;
+
+    const searchTable = `<table role="presentation" style="width:100%;border-collapse:collapse;font-size:13px;color:#ddd">
+      <thead><tr><th style="padding:10px 12px;text-align:left;color:#999;border-bottom:1px solid #444">SEARCH TERM</th><th style="padding:10px 12px;text-align:right;color:#999;border-bottom:1px solid #444">SEARCHES</th><th style="padding:10px 12px;text-align:right;color:#999;border-bottom:1px solid #444">NO RESULTS</th></tr></thead>
+      <tbody>${searchRows.length ? searchRows.map((row) => `<tr><td style="padding:10px 12px;border-bottom:1px solid #292929">${escapeHtml(row.term)}</td><td style="padding:10px 12px;text-align:right;border-bottom:1px solid #292929">${Number(row.searches || 0)}</td><td style="padding:10px 12px;text-align:right;border-bottom:1px solid #292929">${Number(row.zero_results || 0)}</td></tr>`).join("") : `<tr><td colspan="3" style="padding:12px;color:#888">No archive searches recorded</td></tr>`}</tbody>
+    </table>`;
 
     const html = `<!doctype html>
       <html><body style="margin:0;padding:28px 12px;background:#090909;font-family:Arial,Helvetica,sans-serif;color:#eee">
@@ -234,10 +268,23 @@ export async function GET(request: NextRequest) {
           ${section("Popular pages", dataTable(pageRows as unknown as Array<Record<string, unknown>>, "PAGE", "PAGE VIEWS", "pathname", "visits"))}
           ${section("Traffic sources", dataTable(referrerRows as unknown as Array<Record<string, unknown>>, "REFERRER", "PAGE VIEWS", "referrer", "visits"))}
           ${section("Devices", dataTable(deviceRows as unknown as Array<Record<string, unknown>>, "DEVICE", "PAGE VIEWS", "device", "visits"))}
+          ${section("Browser families", dataTable(browserRows, "BROWSER", "PAGE VIEWS", "browser", "visits"))}
+          ${section("Operating systems", dataTable(systemRows, "SYSTEM", "PAGE VIEWS", "system", "visits"))}
+          ${section("Screen categories", dataTable(screenRows, "SCREEN", "PAGE VIEWS", "screen", "visits"))}
+          ${section("Visits by hour (UTC)", dataTable(hourlyRows, "HOUR", "PAGE VIEWS", "hour", "visits"))}
+          ${section("Average active page time", `<p style="color:#ddd;font-size:14px">${durationSeconds < 60 ? `${durationSeconds} seconds` : `${Math.floor(durationSeconds / 60)}m ${durationSeconds % 60}s`}</p>`)}
+          ${section("External links", dataTable(externalRows, "HOSTNAME", "CLICKS", "hostname", "clicks"))}
+          ${section("Landing pages · direct / external referrer", dataTable(entryRows as unknown as Array<Record<string, unknown>>, "PAGE", "ENTRIES", "pathname", "visits"))}
+          ${section("Exit-page signals · browser unloads", dataTable(exitRows as unknown as Array<Record<string, unknown>>, "PAGE", "EXITS", "pathname", "visits"))}
+          ${section("Engagement events", dataTable(engagementRows, "EVENT", "COUNT", "event_type", "events"))}
+          ${section("Most viewed archive entries", dataTable(archiveRows, "ENTRY", "VIEWS", "title", "views"))}
+          ${section("Bands featured on viewed event pages", dataTable(bandRows, "BAND", "APPEARANCES", "band", "appearances"))}
+          ${section("Archive searches · zero-result searches included", searchTable)}
+          ${section("Gallery activity", dataTable(galleryRows, "ACTION", "EVENTS", "action", "events"))}
           ${section("Recent page views · latest 20 for this month", recentTable)}
 
           <p style="margin:30px 0 0;padding-top:16px;border-top:1px solid #303030;color:#777;font-size:11px;line-height:1.6">
-            Generated automatically from the INCINERATOR page_views database. Cookie-free analytics; IP addresses and persistent visitor identifiers are not stored.
+            Generated automatically from INCINERATOR aggregate analytics. The analytics database stores no IP addresses, exact locations, raw user-agent strings, fingerprints, or persistent visitor identifiers. Search terms are limited to the archive search field.
           </p>
         </main>
       </body></html>`;

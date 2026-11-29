@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Search, SlidersHorizontal, X } from "lucide-react";
 import type { ArchiveItem } from "../data/archive";
 import ArchiveItemCard from "../components/ArchiveItemCard";
+import { trackAnalyticsEvent } from "../lib/analytics-client";
 
 // Search and year filtering are client-side because the archive is currently
 // a small local data file. A database can replace this logic later.
@@ -51,6 +52,21 @@ export default function ArchiveBrowser({ items }: { items: ArchiveItem[] }) {
     setVisibleCount(6);
     setIsLoading(false);
   }, [query, year, items]);
+
+  useEffect(() => {
+    const normalized = query.trim().replace(/\s+/g, " ").slice(0, 80);
+    if (normalized.length < 2) return;
+    const timer = setTimeout(() => {
+      trackAnalyticsEvent({
+        eventType: "archive_search",
+        pathname: window.location.pathname,
+        category: items[0]?.collectionSlug || "other",
+        label: normalized,
+        value: filteredItems.length,
+      });
+    }, 600);
+    return () => clearTimeout(timer);
+  }, [query, filteredItems.length, items]);
 
   useEffect(() => {
     const sentinel = loadMoreRef.current;

@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { trackAnalyticsEvent } from "../../../lib/analytics-client";
 import { ArrowLeft, Search, SlidersHorizontal } from "lucide-react";
 import rawBands from "../../../data/bands-seen-live.json";
 
@@ -26,6 +27,19 @@ export default function BandsSeenLivePage() {
   }, [query, festivalQuery, countQuery, sort]);
 
   const totalSightings = bands.reduce((sum, band) => sum + band.count, 0);
+
+  useEffect(() => {
+    const normalized = query.trim().replace(/\s+/g, " ").slice(0, 80);
+    if (normalized.length < 2) return;
+    const timer = setTimeout(() => trackAnalyticsEvent({
+      eventType: "archive_search",
+      pathname: "/archive/seen-live",
+      category: "seen-live",
+      label: normalized,
+      value: filtered.length,
+    }), 600);
+    return () => clearTimeout(timer);
+  }, [query, filtered.length]);
 
   return (
     <main className="page-wrap archive-page seen-live-page">
