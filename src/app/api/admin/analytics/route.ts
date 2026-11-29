@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { isAdminAuthenticated } from "../../../../lib/admin-auth";
 import { getDb } from "../../../../lib/db";
-import { ensureAnalyticsSchema } from "../../../../lib/analytics-schema";
+// import { ensureAnalyticsSchema } from "../../../../lib/analytics-schema";
 
 export async function GET(request: NextRequest) {
   if (!(await isAdminAuthenticated())) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
@@ -9,14 +9,14 @@ export async function GET(request: NextRequest) {
   const days = ["7", "30", "90"].includes(rawRange) ? Number(rawRange) : 30;
 
   try {
-    await ensureAnalyticsSchema();
+   // await ensureAnalyticsSchema();
     const sql = getDb();
     const since = `${days} days`;
     const [totals, countries, pages, daily, referrers, devices, recent, browsers, systems, screens, hourly, entries, exits, eventTotals, popularItems, popularBands, searches, gallery, externalLinks, duration] = await Promise.all([
       sql`SELECT COUNT(*)::int AS total, COUNT(*) FILTER (WHERE created_at >= (DATE_TRUNC('day', NOW() AT TIME ZONE 'UTC') AT TIME ZONE 'UTC'))::int AS today FROM page_views WHERE created_at >= NOW() - (${since}::interval)`,
       sql`SELECT COALESCE(country_code, 'Unknown') AS country, COUNT(*)::int AS visits FROM page_views WHERE created_at >= NOW() - (${since}::interval) GROUP BY country_code ORDER BY visits DESC LIMIT 12`,
       sql`SELECT pathname, COUNT(*)::int AS visits FROM page_views WHERE created_at >= NOW() - (${since}::interval) GROUP BY pathname ORDER BY visits DESC LIMIT 10`,
-      sql`SELECT TO_CHAR(day, 'YYYY-MM-DD') AS date, COALESCE(v.visits, 0)::int AS visits FROM generate_series(CURRENT_DATE - (${days - 1} * INTERVAL '1 day'), CURRENT_DATE, INTERVAL '1 day') AS days(day) LEFT JOIN (SELECT DATE(created_at AT TIME ZONE 'UTC') AS visit_day, COUNT(*) AS visits FROM page_views WHERE created_at >= NOW() - (${since}::interval) GROUP BY DATE(created_at)) v ON v.visit_day = DATE(day AT TIME ZONE 'UTC') ORDER BY day`,
+      sql`SELECT TO_CHAR(day, 'YYYY-MM-DD') AS date, COALESCE(v.visits, 0)::int AS visits FROM generate_series(CURRENT_DATE - (${days - 1} * INTERVAL '1 day'), CURRENT_DATE, INTERVAL '1 day') AS days(day) LEFT JOIN (SELECT DATE(created_at AT TIME ZONE 'UTC') AS visit_day, COUNT(*) AS visits FROM page_views WHERE created_at >= NOW() - (${since}::interval) GROUP BY DATE(created_at AT TIME ZONE 'UTC')) v ON v.visit_day = DATE(day AT TIME ZONE 'UTC') ORDER BY day`,
       sql`SELECT COALESCE(referrer, 'Direct / unknown') AS referrer, COUNT(*)::int AS visits FROM page_views WHERE created_at >= NOW() - (${since}::interval) GROUP BY referrer ORDER BY visits DESC LIMIT 10`,
       sql`SELECT COALESCE(device_type, 'Unknown') AS device, COUNT(*)::int AS visits FROM page_views WHERE created_at >= NOW() - (${since}::interval) GROUP BY device_type ORDER BY visits DESC`,
       sql`SELECT pathname, COALESCE(country_code, 'Unknown') AS country, device_type, browser_family, os_family, screen_category, created_at FROM page_views WHERE created_at >= NOW() - (${since}::interval) ORDER BY created_at DESC LIMIT 30`,
