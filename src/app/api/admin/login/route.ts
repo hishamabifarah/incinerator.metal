@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { ADMIN_COOKIE, createAdminSession, passwordMatches } from "../../../../lib/admin-auth";
 
-// export const runtime = "nodejs";
 
 export async function POST(request: NextRequest) {
   try {
