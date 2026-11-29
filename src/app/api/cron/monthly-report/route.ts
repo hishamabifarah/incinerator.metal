@@ -1,8 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getDb } from "../../../../lib/db";
 
-export const runtime = "nodejs";
-export const dynamic = "force-dynamic";
 
 const REPORT_RECIPIENT = "incineratormetal@gmail.com";
 
