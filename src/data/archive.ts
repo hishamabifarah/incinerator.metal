@@ -508,6 +508,11 @@ export const archiveItems: ArchiveItem[] = [
       "src": "/images/festivals/summer-breeze-2017/wolfchant.jpg",
       "alt": "Wolfchant performing at Summer Breeze 2017",
       "caption": "Wolfchant"
+    },
+      {
+      "src": "/images/festivals/summer-breeze-2017/decapitated.jpg",
+      "alt": "Decapitated performing at Summer Breeze 2017",
+      "caption": "Decapitated"
     }
   ]
   },

@@ -2835,6 +2835,17 @@ select:focus-visible {
   cursor: pointer;
 }
 
+.archive-gallery-preload {
+  position: fixed;
+  top: 0;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
 .archive-gallery-image-wrap {
   position: relative;
   display: block;
@@ -3139,7 +3150,18 @@ select:focus-visible {
     grid-template-columns: 1fr;
   }
 
-  .archive-gallery-image-wrap {
+  .archive-gallery-preload {
+  position: fixed;
+  top: 0;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.archive-gallery-image-wrap {
     aspect-ratio: 5 / 4;
   }
 

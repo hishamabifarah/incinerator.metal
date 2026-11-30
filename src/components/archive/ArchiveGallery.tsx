@@ -124,9 +124,32 @@ export default function ArchiveGallery({
     trackAnalyticsEvent({ eventType: "gallery_navigation", pathname: window.location.pathname, category: collectionSlug, label: "mobile-next" });
   };
   const mobileImage = galleryImages[mobileIndex];
+  const preloadIndices = Array.from(
+    new Set(
+      [activeImage ?? mobileIndex]
+        .flatMap((index) => [
+          (index - 1 + galleryImages.length) % galleryImages.length,
+          (index + 1) % galleryImages.length,
+        ])
+        .filter((index) => index !== (activeImage ?? mobileIndex))
+    )
+  );
 
   return (
     <section className="archive-gallery-section" aria-labelledby="archive-gallery-title">
+      <div className="archive-gallery-preload" aria-hidden="true">
+        {preloadIndices.map((index) => (
+          <Image
+            key={`preload-${galleryImages[index].src}`}
+            src={galleryImages[index].src}
+            alt=""
+            width={1600}
+            height={1200}
+            sizes="100vw"
+            loading="eager"
+          />
+        ))}
+      </div>
       <div className="section-heading archive-gallery-heading">
         <div>
           <p className="eyebrow">MOMENTS FROM THE ARCHIVE</p>
