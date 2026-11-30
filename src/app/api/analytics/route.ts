@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getDb } from "../../../lib/db";
-import { ensureAnalyticsSchema } from "../../../lib/analytics-schema";
+import { shouldExcludeAnalyticsRequest } from "../../../lib/analytics-privacy";
 
 function browserFamily(ua: string) {
   if (/edg\//i.test(ua)) return "Edge";
@@ -21,6 +21,10 @@ function osFamily(ua: string) {
 
 export async function POST(request: NextRequest) {
   try {
+    if (shouldExcludeAnalyticsRequest(request)) {
+      return NextResponse.json({ success: true, skipped: "excluded-visitor" });
+    }
+
     const body = await request.json();
     const pathname = typeof body.pathname === "string" ? body.pathname.slice(0, 300) : "";
     if (!pathname.startsWith("/") || pathname.startsWith("/admin") || pathname.startsWith("/api")) {
@@ -40,7 +44,6 @@ export async function POST(request: NextRequest) {
     const screenCategory = ["compact", "standard", "wide"].includes(body.screenCategory) ? body.screenCategory : "unknown";
     const isEntry = body.isEntry === true;
 
-    await ensureAnalyticsSchema();
     await getDb()`
       INSERT INTO page_views
         (country_code, pathname, referrer, device_type, browser_family, os_family, screen_category, is_entry)

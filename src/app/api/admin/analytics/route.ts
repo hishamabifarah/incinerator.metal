@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { isAdminAuthenticated } from "../../../../lib/admin-auth";
 import { getDb } from "../../../../lib/db";
-// import { ensureAnalyticsSchema } from "../../../../lib/analytics-schema";
 
 export async function GET(request: NextRequest) {
   if (!(await isAdminAuthenticated())) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
@@ -9,7 +8,6 @@ export async function GET(request: NextRequest) {
   const days = ["7", "30", "90"].includes(rawRange) ? Number(rawRange) : 30;
 
   try {
-   // await ensureAnalyticsSchema();
     const sql = getDb();
     const since = `${days} days`;
     const [totals, countries, pages, daily, referrers, devices, recent, browsers, systems, screens, hourly, entries, exits, eventTotals, popularItems, popularBands, searches, gallery, externalLinks, duration] = await Promise.all([

@@ -1,7 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getDb } from "../../../../lib/db";
-import { ensureAnalyticsSchema } from "../../../../lib/analytics-schema";
-
 
 const REPORT_RECIPIENT = "incineratormetal@gmail.com";
 
@@ -103,7 +101,6 @@ export async function GET(request: NextRequest) {
       timeZone: "UTC",
     });
 
-    await ensureAnalyticsSchema();
     const sql = getDb();
 
     const [
@@ -144,7 +141,7 @@ export async function GET(request: NextRequest) {
           FROM page_views
           WHERE created_at >= ${startIso}::timestamptz
             AND created_at < ${endIso}::timestamptz
-          GROUP BY DATE(created_at)
+          GROUP BY DATE(created_at AT TIME ZONE 'UTC')
         ) v ON v.visit_day = DATE(day AT TIME ZONE 'UTC')
         ORDER BY day
       `,

@@ -39,9 +39,10 @@ export default function Footer() {
                     ))}
                 </nav>
 
-                <p className="footer-copyright">
-                    © 2026 Incinerator Metal
-                </p>
+                <div className="footer-meta">
+                    <a href="/privacy">Privacy &amp; Analytics</a>
+                    <p className="footer-copyright">© 2026 Incinerator Metal</p>
+                </div>
             </div>
         </footer>
     );

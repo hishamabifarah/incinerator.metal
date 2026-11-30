@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getDb } from "../../../../lib/db";
-import { ensureAnalyticsSchema } from "../../../../lib/analytics-schema";
+import { shouldExcludeAnalyticsRequest } from "../../../../lib/analytics-privacy";
 
 const ALLOWED_EVENTS = new Set([
   "archive_item_view",
@@ -25,6 +25,10 @@ function cleanText(value: unknown, max: number) {
 
 export async function POST(request: NextRequest) {
   try {
+    if (shouldExcludeAnalyticsRequest(request)) {
+      return NextResponse.json({ success: true, skipped: "excluded-visitor" });
+    }
+
     const body = await request.json();
     const eventType = cleanText(body.eventType, 40);
     const pathname = cleanText(body.pathname, 300) || "";
@@ -44,7 +48,6 @@ export async function POST(request: NextRequest) {
     const rawValue = Number(body.value);
     const value = Number.isFinite(rawValue) ? Math.max(0, Math.min(86400, Math.round(rawValue))) : null;
 
-    await ensureAnalyticsSchema();
     await getDb()`
       INSERT INTO analytics_events (event_type, pathname, category, label, value)
       VALUES (${eventType}, ${pathname}, ${category}, ${label}, ${value})

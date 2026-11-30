@@ -76,8 +76,8 @@ export default function RootLayout({
       <body>
         {children}
         <Suspense fallback={null}>
-          {/* <VisitorTracker /> */}
-           <Footer />
+          <VisitorTracker />
+          <Footer />
         </Suspense>
       </body>
     </html>
