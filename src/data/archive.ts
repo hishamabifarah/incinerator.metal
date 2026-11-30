@@ -413,6 +413,103 @@ export const archiveItems: ArchiveItem[] = [
     description: "",
     image: "/images/festivals/summerbreeze2017.jpg",
     tags: ["Festival", "Memories"],
+    "images": [
+    {
+      "src": "/images/festivals/summer-breeze-2017/01.jpg",
+      "alt": "Festival atmosphere at Summer Breeze 2017",
+      "caption": "Festival atmosphere"
+    },
+    {
+      "src": "/images/festivals/summer-breeze-2017/02.jpg",
+      "alt": "Crowd and festival atmosphere at Summer Breeze 2017",
+      "caption": "Among the crowd"
+    },
+    {
+      "src": "/images/festivals/summer-breeze-2017/03.jpg",
+      "alt": "Summer Breeze 2017 festival grounds",
+      "caption": "Festival grounds"
+    },
+    {
+      "src": "/images/festivals/summer-breeze-2017/04.jpg",
+      "alt": "Live festival atmosphere at Summer Breeze 2017",
+      "caption": "Live at Summer Breeze"
+    },
+    {
+      "src": "/images/festivals/summer-breeze-2017/05.jpg",
+      "alt": "Summer Breeze 2017 festival memories",
+      "caption": "Summer Breeze memories"
+    },
+    {
+      "src": "/images/festivals/summer-breeze-2017/darktranquility.jpg",
+      "alt": "Dark Tranquillity performing at Summer Breeze 2017",
+      "caption": "Dark Tranquillity"
+    },
+    {
+      "src": "/images/festivals/summer-breeze-2017/ensiferum.jpg",
+      "alt": "Ensiferum performing at Summer Breeze 2017",
+      "caption": "Ensiferum"
+    },
+    {
+      "src": "/images/festivals/summer-breeze-2017/excrementorygrindfuckers.jpg",
+      "alt": "Excrementory performing at Summer Breeze 2017",
+      "caption": "Excrementory Grindfuckers"
+    },
+    {
+      "src": "/images/festivals/summer-breeze-2017/gorguts.jpg",
+      "alt": "Gorguts performing at Summer Breeze 2017",
+      "caption": "Gorguts"
+    },
+    {
+      "src": "/images/festivals/summer-breeze-2017/haggard.jpg",
+      "alt": "Haggard performing at Summer Breeze 2017",
+      "caption": "Haggard"
+    },
+    {
+      "src": "/images/festivals/summer-breeze-2017/havok.jpg",
+      "alt": "Havok performing at Summer Breeze 2017",
+      "caption": "Havok"
+    },
+    {
+      "src": "/images/festivals/summer-breeze-2017/mgla.jpg",
+      "alt": "Mgła performing at Summer Breeze 2017",
+      "caption": "Mgła"
+    },
+    {
+      "src": "/images/festivals/summer-breeze-2017/nile.jpg",
+      "alt": "Nile performing at Summer Breeze 2017",
+      "caption": "Nile"
+    },
+    {
+      "src": "/images/festivals/summer-breeze-2017/possessed.jpg",
+      "alt": "Possessed performing at Summer Breeze 2017",
+      "caption": "Possessed"
+    },
+    {
+      "src": "/images/festivals/summer-breeze-2017/powerwolf.jpg",
+      "alt": "Powerwolf performing at Summer Breeze 2017",
+      "caption": "Powerwolf"
+    },
+    {
+      "src": "/images/festivals/summer-breeze-2017/suffocation.jpg",
+      "alt": "Suffocation performing at Summer Breeze 2017",
+      "caption": "Suffocation"
+    },
+    {
+      "src": "/images/festivals/summer-breeze-2017/uada.jpg",
+      "alt": "Uada performing at Summer Breeze 2017",
+      "caption": "Uada"
+    },
+    {
+      "src": "/images/festivals/summer-breeze-2017/vitalremains.jpg",
+      "alt": "Vital Remains performing at Summer Breeze 2017",
+      "caption": "Vital Remains"
+    },
+    {
+      "src": "/images/festivals/summer-breeze-2017/wolfchant.jpg",
+      "alt": "Wolfchant performing at Summer Breeze 2017",
+      "caption": "Wolfchant"
+    }
+  ]
   },
   {
     id: "knotfest-2019",

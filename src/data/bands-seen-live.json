@@ -84,7 +84,7 @@
       "Brutal Assault 2026"
     ]
   },
-    {
+  {
     "name": "Alter Bridge",
     "count": 1,
     "festival": [
@@ -591,6 +591,13 @@
     ]
   },
   {
+    "name": "Decapitated",
+    "count": 1,
+    "festival": [
+      "Summer Breeze 2017"
+    ]
+  },
+  {
     "name": "Deceased",
     "count": 1,
     "festival": [
@@ -801,6 +808,13 @@
     ]
   },
   {
+    "name": "Fallujah",
+    "count": 1,
+    "festival": [
+      "Summer Breeze 2017"
+    ]
+  },
+  {
     "name": "Fear Factory",
     "count": 1,
     "festival": [
@@ -823,6 +837,13 @@
     ]
   },
   {
+    "name": "Firkin",
+    "count": 1,
+    "festival": [
+      "Summer Breeze 2017"
+    ]
+  },
+  {
     "name": "Fleshgod Apocalypse",
     "count": 2,
     "festival": [
@@ -837,13 +858,13 @@
       "Tolminator Metal Fest 2026"
     ]
   },
-    {
+  {
     "name": "G.O.R.E.G.O.N.Z.O.L.A.",
     "count": 1,
     "festival": [
       "Tolminator Metal Fest 2026"
     ]
-  }, 
+  },
   {
     "name": "Gaerea",
     "count": 2,
@@ -884,7 +905,8 @@
     "name": "Gorguts",
     "count": 1,
     "festival": [
-      "Hellfest 2014"
+      "Hellfest 2014",
+      "Summer Breeze 2017"
     ]
   },
   {
