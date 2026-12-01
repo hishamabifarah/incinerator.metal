@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import PageLoading from "../../../../components/PageLoading";
 import { ArrowLeft, ArrowUpRight, MapPin, CalendarDays, Tag } from "lucide-react";
-import { archiveItems, getArchiveItem, getCollection } from "../../../..//data/archive";
+import { archiveItems, getArchiveItem, getCollection } from "../../../../data/archive";
+import { getSiteUrl } from "../../../../lib/site-url";
 import bandsSeenLive from "../../../../data/bands-seen-live.json";
 import ArchiveGallery from "../../../../components/archive/ArchiveGallery";
 import Image from "next/image";
@@ -14,10 +15,39 @@ export function generateStaticParams() {
   return archiveItems.map((item) => ({ slug: item.collectionSlug, id: item.id }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string; id: string }> }): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string; id: string }>;
+}): Promise<Metadata> {
   const { slug, id } = await params;
   const item = getArchiveItem(slug, id);
-  return { title: item?.title ?? "Archive entry" };
+  const collection = getCollection(slug);
+  const base = getSiteUrl().replace(/\/+$/, "");
+  const canonicalUrl = `${base}/archive/${slug}/${id}`;
+
+  if (!item || !collection) {
+    return {
+      title: "Archive entry",
+      alternates: {
+        canonical: canonicalUrl,
+      },
+    };
+  }
+
+  return {
+    title: item.title,
+    description: item.description,
+    alternates: {
+      canonical: canonicalUrl,
+    },
+    openGraph: {
+      title: item.title,
+      description: item.description,
+      url: canonicalUrl,
+      images: item.image ? [{ url: item.image, alt: `${item.title} at ${item.location}` }] : undefined,
+    },
+  };
 }
 
 async function ArchiveDetailContent({ params }: { params: Promise<{ slug: string; id: string }> }) {
