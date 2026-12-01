@@ -6,6 +6,7 @@ import VisitorTracker from "../components/analytics/VisitorTracker";
 import { getSiteUrl } from "../lib/site-url";
 import Footer from "../components/layout/Footer";
 import { Manrope, DM_Mono } from "next/font/google";
+import { JsonLd } from '../components//JsonLd';
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -74,6 +75,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${manrope.variable} ${dmMono.variable}`}>
       <body>
+        <JsonLd />
         {children}
         <Suspense fallback={null}>
           <VisitorTracker />
