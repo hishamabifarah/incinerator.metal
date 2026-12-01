@@ -72,7 +72,7 @@ export default function RootLayout({
   children: ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${manrope.variable} ${dmMono.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${manrope.variable} ${dmMono.variable}`}>
       <body>
         {children}
         <Suspense fallback={null}>
