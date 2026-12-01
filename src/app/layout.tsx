@@ -30,7 +30,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: "Incinerator Metal | A Life Measured in Riffs", template: "%s | Incinerator Metal" },
-  description: "The personal metal archive of Incinerator, also known as Inci. Festivals, concerts, bands seen live, vinyl, and memories from a life shaped by metal.",
+  description: "The personal metal archive of Incinerator, also known as inci. A Lebanese metalhead's personal archive of festivals, concerts, bands seen live, vinyl, and memories from a life shaped by metal.",
   applicationName: "Incinerator Metal",
   alternates: { canonical: "/" },
   manifest: "/site.webmanifest",
