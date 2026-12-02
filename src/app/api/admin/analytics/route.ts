@@ -10,7 +10,7 @@ export async function GET(request: NextRequest) {
   try {
     const sql = getDb();
     const since = `${days} days`;
-    const [totals, countries, pages, daily, referrers, devices, recent, browsers, systems, screens, hourly, entries, exits, eventTotals, popularItems, popularBands, searches, gallery, externalLinks, duration] = await Promise.all([
+    const [totals, countries, pages, daily, referrers, devices, recent, browsers, systems, screens, hourly, entries, exits, eventTotals, popularItems, popularBands, searches, gallery, externalLinks, duration, reactions, feedback] = await Promise.all([
       sql`SELECT COUNT(*)::int AS total, COUNT(*) FILTER (WHERE created_at >= (DATE_TRUNC('day', NOW() AT TIME ZONE 'UTC') AT TIME ZONE 'UTC'))::int AS today FROM page_views WHERE created_at >= NOW() - (${since}::interval)`,
       sql`SELECT COALESCE(country_code, 'Unknown') AS country, COUNT(*)::int AS visits FROM page_views WHERE created_at >= NOW() - (${since}::interval) GROUP BY country_code ORDER BY visits DESC LIMIT 12`,
       sql`SELECT pathname, COUNT(*)::int AS visits FROM page_views WHERE created_at >= NOW() - (${since}::interval) GROUP BY pathname ORDER BY visits DESC LIMIT 10`,
@@ -31,8 +31,10 @@ export async function GET(request: NextRequest) {
       sql`SELECT event_type, COALESCE(label, 'Unlabelled') AS action, COALESCE(category, 'other') AS category, COUNT(*)::int AS events FROM analytics_events WHERE event_type IN ('gallery_open', 'gallery_navigation') AND created_at >= NOW() - (${since}::interval) GROUP BY event_type, label, category ORDER BY events DESC LIMIT 15`,
       sql`SELECT label AS hostname, COUNT(*)::int AS clicks FROM analytics_events WHERE event_type = 'external_link_click' AND created_at >= NOW() - (${since}::interval) GROUP BY label ORDER BY clicks DESC LIMIT 10`,
       sql`SELECT COALESCE(ROUND(AVG(value))::int, 0) AS average_seconds FROM analytics_events WHERE event_type = 'page_duration' AND value > 0 AND created_at >= NOW() - (${since}::interval)`,
+      sql`SELECT reaction, COUNT(*)::int AS count FROM visitor_feedback WHERE reaction IS NOT NULL AND created_at >= NOW() - (${since}::interval) GROUP BY reaction ORDER BY count DESC`,
+      sql`SELECT id, message, pathname, created_at FROM visitor_feedback WHERE message IS NOT NULL AND created_at >= NOW() - (${since}::interval) ORDER BY created_at DESC LIMIT 30`,
     ]);
-    return NextResponse.json({ range: days, totals: totals[0] || { total: 0, today: 0 }, countries, pages, daily, referrers, devices, recent, browsers, systems, screens, hourly, entries, exits, eventTotals, popularItems, popularBands, searches, gallery, externalLinks, duration: duration[0] || { average_seconds: 0 } });
+    return NextResponse.json({ range: days, totals: totals[0] || { total: 0, today: 0 }, countries, pages, daily, referrers, devices, recent, browsers, systems, screens, hourly, entries, exits, eventTotals, popularItems, popularBands, searches, gallery, externalLinks, duration: duration[0] || { average_seconds: 0 }, reactions, feedback });
   } catch (error) {
     console.error("Analytics dashboard query failed:", error);
     return NextResponse.json({ error: "Analytics database is not ready. Check DATABASE_URL and analytics schema setup." }, { status: 503 });

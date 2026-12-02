@@ -2,7 +2,7 @@
 import type { ReactNode } from "react";
 import { useCallback, useEffect, useState } from "react";
 
-type MetricRow = { band?: string; appearances?: number; name?: string; country?: string; device?: string; referrer?: string; pathname?: string; title?: string; category?: string; term?: string; hostname?: string; action?: string; event_type?: string; date?: string; hour?: number; visits?: number; events?: number; views?: number; searches?: number; zero_results?: number; clicks?: number; average_seconds?: number };
+type MetricRow = { band?: string; appearances?: number; name?: string; country?: string; device?: string; referrer?: string; pathname?: string; title?: string; category?: string; term?: string; hostname?: string; action?: string; event_type?: string; date?: string; hour?: number; visits?: number; events?: number; views?: number; searches?: number; zero_results?: number; clicks?: number; average_seconds?: number; message?: string; id?: number; created_at?: string; reaction?: string; count?: number };
 type Analytics = {
   range: number;
   totals: { total: number; today: number };
@@ -11,7 +11,7 @@ type Analytics = {
   recent: { pathname: string; country: string; device_type: string; browser_family: string; os_family: string; screen_category: string; created_at: string }[];
   browsers: MetricRow[]; systems: MetricRow[]; screens: MetricRow[]; hourly: MetricRow[];
   entries: MetricRow[]; exits: MetricRow[]; eventTotals: MetricRow[]; popularItems: MetricRow[]; popularBands: MetricRow[];
-  searches: MetricRow[]; gallery: MetricRow[]; externalLinks: MetricRow[]; duration: { average_seconds: number };
+  searches: MetricRow[]; gallery: MetricRow[]; externalLinks: MetricRow[]; duration: { average_seconds: number }; reactions: MetricRow[]; feedback: MetricRow[];
 };
 function countryName(code: string) {
   if (code === "Unknown") return "Unknown";
@@ -60,10 +60,23 @@ export default function AdminDashboard() {
         <AdminCard title="Search terms" eyebrow="ARCHIVE SEARCHES"><div className="admin-list">{data.searches.length ? data.searches.map((item, index) => <div className="admin-list-row admin-search-row" key={`${item.term}-${index}`}><span className="admin-path">{item.term}</span><strong>{item.searches} <small>{item.zero_results} no results</small></strong></div>) : <p className="admin-empty">No archive searches yet.</p>}</div></AdminCard>
         <AdminCard title="Gallery activity" eyebrow="IMAGE OPENS & NAVIGATION"><div className="admin-list">{data.gallery.length ? data.gallery.map((item, index) => <div className="admin-list-row" key={`${item.event_type}-${item.action}-${index}`}><span className="admin-path">{item.event_type === "gallery_open" ? "Image opened" : "Gallery navigation"} · {item.action} <small>({item.category})</small></span><strong>{item.events}</strong></div>) : <p className="admin-empty">No gallery activity yet.</p>}</div></AdminCard>
         <AdminCard title="External links" eyebrow="OUTBOUND HOSTNAMES"><MetricList rows={data.externalLinks} labelKey="hostname" valueKey="clicks" /></AdminCard>
+        <AdminCard title="Visitor reactions" eyebrow="FREE ONE-CLICK FEEDBACK">
+          <MetricList rows={data.reactions.map((item) => ({ ...item, action: item.reaction === "loved_it" ? "Loved it" : item.reaction === "great_collection" ? "Great collection" : item.reaction === "keep_it_metal" ? "Keep it metal" : item.reaction }))} labelKey="action" valueKey="count" empty="No reactions yet." />
+        </AdminCard>
+        <AdminCard title="Visitor messages" eyebrow="LATEST FEEDBACK" className="admin-recent-card">
+          <div className="admin-feedback-messages">
+            {data.feedback.length ? data.feedback.map((item) => (
+              <article className="admin-feedback-message" key={item.id}>
+                <p>{item.message}</p>
+                <div><span>{item.pathname}</span><time>{item.created_at ? new Date(item.created_at).toLocaleString() : ""}</time></div>
+              </article>
+            )) : <p className="admin-empty">No written feedback yet.</p>}
+          </div>
+        </AdminCard>
         <AdminCard title="Event breakdown" eyebrow="INTERACTIONS"><div className="admin-list">{data.eventTotals.map((item) => <div className="admin-list-row" key={item.event_type}><span className="admin-path">{item.event_type?.replaceAll("_", " ")}</span><strong>{item.events}</strong></div>)}</div></AdminCard>
         <AdminCard title="Recent page views" eyebrow="LATEST 30 EVENTS" className="admin-recent-card"><div className="admin-table-wrap"><table className="admin-table"><thead><tr><th>PAGE</th><th>COUNTRY</th><th>DEVICE</th><th>BROWSER / OS</th><th>TIME</th></tr></thead><tbody>{data.recent.map((item, index) => <tr key={`${item.created_at}-${index}`}><td>{item.pathname}</td><td>{countryName(item.country)}</td><td>{item.device_type || "—"}</td><td>{item.browser_family || "—"} / {item.os_family || "—"}</td><td>{new Date(item.created_at).toLocaleString()}</td></tr>)}</tbody></table></div></AdminCard>
       </section>
-      <p className="admin-footnote">Privacy-conscious, aggregate analytics. The analytics database stores no IP addresses, exact locations, raw user-agent strings, fingerprints, or persistent visitor identifiers. Screen size is grouped into broad categories; external referrers are reduced to hostnames.</p>
+      <p className="admin-footnote">Privacy-conscious, aggregate analytics. The analytics database stores no IP addresses, exact locations, raw user-agent strings, fingerprints, or persistent visitor identifiers. Screen size is grouped into broad categories; external referrers are reduced to hostnames. Feedback messages are submitted without names or email addresses.</p>
     </> : null}
   </main>;
 }

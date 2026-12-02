@@ -161,7 +161,7 @@ export default function ArchiveBrowser({ items }: { items: ArchiveItem[] }) {
             </div>
           ) : null}
           {usesInfiniteScroll && visibleCount >= filteredItems.length ? (
-            <p className="archive-end-message">You’ve reached the end of the collection.</p>
+            <p className="archive-end-message">More entries coming soon!</p>
           ) : null}
         </>
       ) : (

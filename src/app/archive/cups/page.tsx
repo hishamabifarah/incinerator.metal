@@ -391,7 +391,7 @@ export default function FestivalCupsPage() {
 
             {visibleCount >= filteredCups.length && (
               <p className="archive-end-message">
-                You’ve reached the end of the collection.
+                More entries coming soon!
               </p>
             )}
           </>
