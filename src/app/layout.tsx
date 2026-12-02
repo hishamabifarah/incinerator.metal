@@ -30,7 +30,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: "Incinerator Metal | A Life Measured in Riffs", template: "%s | Incinerator Metal" },
+  title: { default: "Incinerator Metal | A Lebanese Metalhead's Life Measured in Riffs", template: "%s | Incinerator Metal" },
   description: "The personal metal archive of Incinerator, also known as inci. A Lebanese metalhead's personal archive of festivals, concerts, bands seen live, vinyl, and memories from a life shaped by metal.",
   applicationName: "Incinerator Metal",
   alternates: { canonical: "/" },
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "Incinerator Metal",
-    title: "Incinerator Metal | A Life Measured in Riffs",
+    title: "Incinerator Metal | A Lebanese Metalhead's Life Measured in Riffs",
     description: "A Lebanese metalhead's personal archive of festivals, concerts, bands seen live, vinyl, and memories.",
     url: siteUrl,
     images: [
@@ -56,13 +56,13 @@ export const metadata: Metadata = {
         url: `${siteUrl}/images/main.png`,
         width: 1200,
         height: 630,
-        alt: 'Incinerator Metal | A Life Measured in Riffs',
+        alt: 'Incinerator Metal | Incinerator Metal | A Lebanese Metalhead\'s Life Measured in Riffs',
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Incinerator Metal | A Life Measured in Riffs",
+    title: "Incinerator Metal | A Lebanese Metalhead's Life Measured in Riffs",
     description: "Festivals, concerts, bands seen live, vinyl, and memories from a life shaped by metal.",
   },
 };
