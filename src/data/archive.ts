@@ -414,107 +414,107 @@ export const archiveItems: ArchiveItem[] = [
     image: "/images/festivals/summerbreeze2017.jpg",
     tags: ["Festival", "Memories"],
     "images": [
-    {
-      "src": "/images/festivals/summer-breeze-2017/01.jpg",
-      "alt": "Festival atmosphere at Summer Breeze 2017",
-      "caption": "Festival atmosphere"
-    },
-    {
-      "src": "/images/festivals/summer-breeze-2017/02.jpg",
-      "alt": "Crowd and festival atmosphere at Summer Breeze 2017",
-      "caption": "Among the crowd"
-    },
-    {
-      "src": "/images/festivals/summer-breeze-2017/03.jpg",
-      "alt": "Summer Breeze 2017 festival grounds",
-      "caption": "Festival grounds"
-    },
-    {
-      "src": "/images/festivals/summer-breeze-2017/04.jpg",
-      "alt": "Live festival atmosphere at Summer Breeze 2017",
-      "caption": "Live at Summer Breeze"
-    },
-    {
-      "src": "/images/festivals/summer-breeze-2017/05.jpg",
-      "alt": "Summer Breeze 2017 festival memories",
-      "caption": "Summer Breeze memories"
-    },
-    {
-      "src": "/images/festivals/summer-breeze-2017/darktranquility.jpg",
-      "alt": "Dark Tranquillity performing at Summer Breeze 2017",
-      "caption": "Dark Tranquillity"
-    },
-    {
-      "src": "/images/festivals/summer-breeze-2017/ensiferum.jpg",
-      "alt": "Ensiferum performing at Summer Breeze 2017",
-      "caption": "Ensiferum"
-    },
-    {
-      "src": "/images/festivals/summer-breeze-2017/excrementorygrindfuckers.jpg",
-      "alt": "Excrementory performing at Summer Breeze 2017",
-      "caption": "Excrementory Grindfuckers"
-    },
-    {
-      "src": "/images/festivals/summer-breeze-2017/gorguts.jpg",
-      "alt": "Gorguts performing at Summer Breeze 2017",
-      "caption": "Gorguts"
-    },
-    {
-      "src": "/images/festivals/summer-breeze-2017/haggard.jpg",
-      "alt": "Haggard performing at Summer Breeze 2017",
-      "caption": "Haggard"
-    },
-    {
-      "src": "/images/festivals/summer-breeze-2017/havok.jpg",
-      "alt": "Havok performing at Summer Breeze 2017",
-      "caption": "Havok"
-    },
-    {
-      "src": "/images/festivals/summer-breeze-2017/mgla.jpg",
-      "alt": "Mgła performing at Summer Breeze 2017",
-      "caption": "Mgła"
-    },
-    {
-      "src": "/images/festivals/summer-breeze-2017/nile.jpg",
-      "alt": "Nile performing at Summer Breeze 2017",
-      "caption": "Nile"
-    },
-    {
-      "src": "/images/festivals/summer-breeze-2017/possessed.jpg",
-      "alt": "Possessed performing at Summer Breeze 2017",
-      "caption": "Possessed"
-    },
-    {
-      "src": "/images/festivals/summer-breeze-2017/powerwolf.jpg",
-      "alt": "Powerwolf performing at Summer Breeze 2017",
-      "caption": "Powerwolf"
-    },
-    {
-      "src": "/images/festivals/summer-breeze-2017/suffocation.jpg",
-      "alt": "Suffocation performing at Summer Breeze 2017",
-      "caption": "Suffocation"
-    },
-    {
-      "src": "/images/festivals/summer-breeze-2017/uada.jpg",
-      "alt": "Uada performing at Summer Breeze 2017",
-      "caption": "Uada"
-    },
-    {
-      "src": "/images/festivals/summer-breeze-2017/vitalremains.jpg",
-      "alt": "Vital Remains performing at Summer Breeze 2017",
-      "caption": "Vital Remains"
-    },
-    {
-      "src": "/images/festivals/summer-breeze-2017/wolfchant.jpg",
-      "alt": "Wolfchant performing at Summer Breeze 2017",
-      "caption": "Wolfchant"
-    },
       {
-      "src": "/images/festivals/summer-breeze-2017/decapitated.jpg",
-      "alt": "Decapitated performing at Summer Breeze 2017",
-      "caption": "Decapitated"
-    }
-  ]
+        "src": "/images/festivals/summer-breeze-2017/01.jpg",
+        "alt": "Festival atmosphere at Summer Breeze 2017",
+        "caption": "Festival atmosphere"
+      },
+      {
+        "src": "/images/festivals/summer-breeze-2017/02.jpg",
+        "alt": "Crowd and festival atmosphere at Summer Breeze 2017",
+        "caption": "Among the crowd"
+      },
+      {
+        "src": "/images/festivals/summer-breeze-2017/03.jpg",
+        "alt": "Summer Breeze 2017 festival grounds",
+        "caption": "Festival grounds"
+      },
+      {
+        "src": "/images/festivals/summer-breeze-2017/04.jpg",
+        "alt": "Live festival atmosphere at Summer Breeze 2017",
+        "caption": "Live at Summer Breeze"
+      },
+      {
+        "src": "/images/festivals/summer-breeze-2017/05.jpg",
+        "alt": "Summer Breeze 2017 festival memories",
+        "caption": "Summer Breeze memories"
+      },
+      {
+        "src": "/images/festivals/summer-breeze-2017/darktranquility.jpg",
+        "alt": "Dark Tranquillity performing at Summer Breeze 2017",
+        "caption": "Dark Tranquillity"
+      },
+      {
+        "src": "/images/festivals/summer-breeze-2017/ensiferum.jpg",
+        "alt": "Ensiferum performing at Summer Breeze 2017",
+        "caption": "Ensiferum"
+      },
+      {
+        "src": "/images/festivals/summer-breeze-2017/excrementorygrindfuckers.jpg",
+        "alt": "Excrementory performing at Summer Breeze 2017",
+        "caption": "Excrementory Grindfuckers"
+      },
+      {
+        "src": "/images/festivals/summer-breeze-2017/gorguts.jpg",
+        "alt": "Gorguts performing at Summer Breeze 2017",
+        "caption": "Gorguts"
+      },
+      {
+        "src": "/images/festivals/summer-breeze-2017/haggard.jpg",
+        "alt": "Haggard performing at Summer Breeze 2017",
+        "caption": "Haggard"
+      },
+      {
+        "src": "/images/festivals/summer-breeze-2017/havok.jpg",
+        "alt": "Havok performing at Summer Breeze 2017",
+        "caption": "Havok"
+      },
+      {
+        "src": "/images/festivals/summer-breeze-2017/mgla.jpg",
+        "alt": "Mgła performing at Summer Breeze 2017",
+        "caption": "Mgła"
+      },
+      {
+        "src": "/images/festivals/summer-breeze-2017/nile.jpg",
+        "alt": "Nile performing at Summer Breeze 2017",
+        "caption": "Nile"
+      },
+      {
+        "src": "/images/festivals/summer-breeze-2017/possessed.jpg",
+        "alt": "Possessed performing at Summer Breeze 2017",
+        "caption": "Possessed"
+      },
+      {
+        "src": "/images/festivals/summer-breeze-2017/powerwolf.jpg",
+        "alt": "Powerwolf performing at Summer Breeze 2017",
+        "caption": "Powerwolf"
+      },
+      {
+        "src": "/images/festivals/summer-breeze-2017/suffocation.jpg",
+        "alt": "Suffocation performing at Summer Breeze 2017",
+        "caption": "Suffocation"
+      },
+      {
+        "src": "/images/festivals/summer-breeze-2017/uada.jpg",
+        "alt": "Uada performing at Summer Breeze 2017",
+        "caption": "Uada"
+      },
+      {
+        "src": "/images/festivals/summer-breeze-2017/vitalremains.jpg",
+        "alt": "Vital Remains performing at Summer Breeze 2017",
+        "caption": "Vital Remains"
+      },
+      {
+        "src": "/images/festivals/summer-breeze-2017/wolfchant.jpg",
+        "alt": "Wolfchant performing at Summer Breeze 2017",
+        "caption": "Wolfchant"
+      },
+      {
+        "src": "/images/festivals/summer-breeze-2017/decapitated.jpg",
+        "alt": "Decapitated performing at Summer Breeze 2017",
+        "caption": "Decapitated"
+      }
+    ]
   },
   {
     id: "knotfest-2019",
@@ -527,33 +527,33 @@ export const archiveItems: ArchiveItem[] = [
     image: "/images/festivals/knotfest2019.jpg",
     tags: ["Festival", "France", "Live music"],
     featured: false,
-    images : [
-    {
-      src: "/images/festivals/knotfest-2019/amonamarth.jpg",
-      alt: "Amon Amarth performing at Knotfest Meets Hellfest 2019",
-      caption: "Amon Amarth",
-    },
-    {
-      src: "/images/festivals/knotfest-2019/behemoth.jpg",
-      alt: "Behemoth performing at Knotfest Meets Hellfest 2019",
-      caption: "Behemoth",
-    },
-    {
-      src: "/images/festivals/knotfest-2019/powerwolf.jpg",
-      alt: "Powerwolf performing at Knotfest Meets Hellfest 2019",
-      caption: "Powerwolf",
-    },
-    {
-      src: "/images/festivals/knotfest-2019/sabaton.jpg",
-      alt: "Sabaton performing at Knotfest Meets Hellfest 2019",
-      caption: "Sabaton",
-    },
-    {
-      src: "/images/festivals/knotfest-2019/slipknot.jpg",
-      alt: "Slipknot performing at Knotfest Meets Hellfest 2019",
-      caption: "Slipknot",
-    },
-  ]
+    images: [
+      {
+        src: "/images/festivals/knotfest-2019/amonamarth.jpg",
+        alt: "Amon Amarth performing at Knotfest Meets Hellfest 2019",
+        caption: "Amon Amarth",
+      },
+      {
+        src: "/images/festivals/knotfest-2019/behemoth.jpg",
+        alt: "Behemoth performing at Knotfest Meets Hellfest 2019",
+        caption: "Behemoth",
+      },
+      {
+        src: "/images/festivals/knotfest-2019/powerwolf.jpg",
+        alt: "Powerwolf performing at Knotfest Meets Hellfest 2019",
+        caption: "Powerwolf",
+      },
+      {
+        src: "/images/festivals/knotfest-2019/sabaton.jpg",
+        alt: "Sabaton performing at Knotfest Meets Hellfest 2019",
+        caption: "Sabaton",
+      },
+      {
+        src: "/images/festivals/knotfest-2019/slipknot.jpg",
+        alt: "Slipknot performing at Knotfest Meets Hellfest 2019",
+        caption: "Slipknot",
+      },
+    ]
   },
   {
     id: "hellfest-2019",
@@ -578,32 +578,32 @@ export const archiveItems: ArchiveItem[] = [
     image: "/images/festivals/hellfest2023.jpg",
     tags: ["Festival", "France", "Live music"],
     featured: false,
-    images:[
-    {
-      src: "/images/festivals/hellfest-2023/gorod.jpg",
-      alt: "Gorod performing at Hellfest 2023",
-      caption: "Gorod",
-    },
-    {
-      src: "/images/festivals/hellfest-2023/ironmaiden.jpg",
-      alt: "Iron Maiden performing at Hellfest 2023",
-      caption: "Iron Maiden",
-    },
-    {
-      src: "/images/festivals/hellfest-2023/myrath.jpg",
-      alt: "Myrath performing at Hellfest 2023",
-      caption: "Myrath",
-    },
-    {
-      src: "/images/festivals/hellfest-2023/powerwolf.jpg",
-      alt: "Powerwolf performing at Hellfest 2023",
-      caption: "Powerwolf",
-    },
-    {
-      src: "/images/festivals/hellfest-2023/saor.jpg",
-      alt: "Saor performing at Hellfest 2023",
-      caption: "Saor",
-    },
+    images: [
+      {
+        src: "/images/festivals/hellfest-2023/gorod.jpg",
+        alt: "Gorod performing at Hellfest 2023",
+        caption: "Gorod",
+      },
+      {
+        src: "/images/festivals/hellfest-2023/ironmaiden.jpg",
+        alt: "Iron Maiden performing at Hellfest 2023",
+        caption: "Iron Maiden",
+      },
+      {
+        src: "/images/festivals/hellfest-2023/myrath.jpg",
+        alt: "Myrath performing at Hellfest 2023",
+        caption: "Myrath",
+      },
+      {
+        src: "/images/festivals/hellfest-2023/powerwolf.jpg",
+        alt: "Powerwolf performing at Hellfest 2023",
+        caption: "Powerwolf",
+      },
+      {
+        src: "/images/festivals/hellfest-2023/saor.jpg",
+        alt: "Saor performing at Hellfest 2023",
+        caption: "Saor",
+      },
     ]
   },
   {
@@ -770,6 +770,7 @@ export const archiveItems: ArchiveItem[] = [
   },
 
   // Vinyl entries
+
   {
     id: "caladan-brood-echoes-of-battle",
     collectionSlug: "vinyl",
@@ -777,35 +778,37 @@ export const archiveItems: ArchiveItem[] = [
     subtitle: "Echoes of Battle",
     year: "2013",
     location: "Listening room",
-    description: "Use this entry for an album you love, including pressing details, label, release year, and why it matters to you.",
+    description:
+      "An epic journey through atmospheric black metal, where soaring melodies, distant choirs and immense soundscapes evoke forgotten kingdoms and ancient battles. Echoes of Battle is a landmark of epic black metal, built for immersive listening.",
     image: "/images/vinyls/echoesofbattle/main.jpg",
     tags: ["Vinyl", "Now spinning"],
     featured: true,
     images: [
       {
-        "src": "/images/vinyls/echoesofbattle/01.webp",
-        "alt": "Echoes of Battle vinyl front cover",
-        "caption": ""
-      },
+        src: "/images/vinyls/echoesofbattle/01.webp",
+        alt: "Caladan Brood – Echoes of Battle vinyl artwork",
+        caption: "Echoes of Battle"
+      }
     ]
   },
   {
     id: "iron-maiden-number-of-the-beast",
     collectionSlug: "vinyl",
     title: "Iron Maiden",
-    subtitle: "Number of the Beast",
-    year: "1980",
+    subtitle: "The Number of the Beast",
+    year: "1982",
     location: "Listening room",
-    description: "Use this entry for an album you love, including pressing details, label, release year, and why it matters to you.",
+    description:
+      "A defining chapter in heavy metal history. Iron Maiden combine galloping bass lines, soaring guitar harmonies and Bruce Dickinson's unmistakable vocals into an album filled with timeless anthems, dark storytelling and relentless energy.",
     image: "/images/vinyls/numberofthebeast/01.jpg",
     tags: ["Vinyl", "Now spinning"],
     featured: true,
     images: [
       {
-        "src": "/images/vinyls/numberofthebeast/main.webp",
-        "alt": "Number of the Beast vinyl front cover",
-        "caption": ""
-      },
+        src: "/images/vinyls/numberofthebeast/main.webp",
+        alt: "Iron Maiden – The Number of the Beast vinyl artwork",
+        caption: "The Number of the Beast"
+      }
     ]
   },
   {
@@ -815,35 +818,37 @@ export const archiveItems: ArchiveItem[] = [
     subtitle: "Ritchie Blackmore's Rainbow",
     year: "1975",
     location: "Listening room",
-    description: "Use this entry for an album you love, including pressing details, label, release year, and why it matters to you.",
+    description:
+      "The beginning of a legendary collaboration between Ritchie Blackmore and Ronnie James Dio. Classic hard rock meets mystical storytelling, powerful vocals and memorable guitar work, establishing the foundations of Rainbow's distinctive sound.",
     image: "/images/vinyls/rainbow/02.jpg",
     tags: ["Vinyl", "Now spinning"],
     featured: true,
     images: [
       {
-        "src": "/images/vinyls/rainbow/01.jpg",
-        "alt": "Ritchie Blackmore's Rainbow vinyl front cover",
-        "caption": ""
-      },
+        src: "/images/vinyls/rainbow/01.jpg",
+        alt: "Ritchie Blackmore's Rainbow – debut album artwork",
+        caption: "Ritchie Blackmore's Rainbow"
+      }
     ]
   },
-    {
+  {
     id: "ritchie-blackmores-rainbow-rising",
     collectionSlug: "vinyl",
     title: "Ritchie Blackmore's Rainbow",
     subtitle: "Rising",
     year: "1976",
     location: "Listening room",
-    description: "Use this entry for an album you love, including pressing details, label, release year, and why it matters to you.",
+    description:
+      "An essential milestone in classic heavy metal and hard rock. Driven by Blackmore's commanding guitar work and Dio's extraordinary vocals, Rising builds from powerful riffs to grand, fantasy-inspired epics, including the monumental Stargazer.",
     image: "/images/vinyls/rising/01.jpg",
     tags: ["Vinyl", "Now spinning"],
     featured: true,
     images: [
       {
-        "src": "/images/vinyls/rising/02.jpg",
-        "alt": "Ritchie Blackmore's Rainbow Rising vinyl front cover",
-        "caption": ""
-      },
+        src: "/images/vinyls/rising/02.jpg",
+        alt: "Rainbow – Rising vinyl artwork",
+        caption: "Rising"
+      }
     ]
   },
   {
@@ -853,28 +858,30 @@ export const archiveItems: ArchiveItem[] = [
     subtitle: "Bathory",
     year: "1984",
     location: "Listening room",
-    description: "Use this entry for an album you love, including pressing details, label, release year, and why it matters to you.",
+    description:
+      "Raw, uncompromising and hugely influential. Bathory's self-titled debut helped shape the foundations of extreme metal, combining primitive production, aggressive riffs and an atmosphere that would influence generations of black metal bands.",
     image: "/images/vinyls/bathory/front.png",
     tags: ["Vinyl", "Now spinning"],
-    featured: true,
+    featured: true
   },
-    {
+  {
     id: "bathory-twilight-of-the-gods",
     collectionSlug: "vinyl",
     title: "Bathory",
     subtitle: "Twilight of the Gods",
     year: "1991",
     location: "Listening room",
-    description: "Use this entry for an album you love, including pressing details, label, release year, and why it matters to you.",
+    description:
+      "A monumental chapter in Bathory's Viking metal era. Drawing on Norse mythology, ancient legends and sweeping musical arrangements, Twilight of the Gods replaces raw aggression with epic storytelling and an atmosphere of ancient grandeur.",
     image: "/images/vinyls/twilightofthegods/01.jpg",
     tags: ["Vinyl", "Now spinning"],
     featured: true,
     images: [
       {
-        "src": "/images/vinyls/twilightofthegods/02.jpg",
-        "alt": "Twilight of the Gods vinyl cover",
-        "caption": ""
-      },
+        src: "/images/vinyls/twilightofthegods/02.jpg",
+        alt: "Bathory – Twilight of the Gods vinyl artwork",
+        caption: "Twilight of the Gods"
+      }
     ]
   },
   {
@@ -884,10 +891,11 @@ export const archiveItems: ArchiveItem[] = [
     subtitle: "Sphynx",
     year: "2003",
     location: "Listening room",
-    description: "Use this entry for an album you love, including pressing details, label, release year, and why it matters to you.",
+    description:
+      "Ancient Mesopotamian mythology collides with ferocious blackened thrash metal. Sphynx combines razor-sharp riffs, intricate rhythms and Middle Eastern musical influences to create Melechesh's distinctive sound: dark, exotic and relentlessly powerful.",
     image: "/images/vinyls/sphynx/main.jpg",
     tags: ["Vinyl", "Now spinning"],
-    featured: true,
+    featured: true
   },
   {
     id: "borknagar-winter-thrice",
@@ -896,18 +904,20 @@ export const archiveItems: ArchiveItem[] = [
     subtitle: "Winter Thrice",
     year: "2016",
     location: "Listening room",
-    description: "Use this entry for an album you love, including pressing details, label, release year, and why it matters to you.",
+    description:
+      "A breathtaking blend of progressive metal, black metal and folk-inspired melodies. Winter Thrice moves between soaring clean vocals, fierce passages and expansive arrangements, creating a rich, atmospheric journey through nature and the changing seasons.",
     image: "/images/vinyls/winterthrice/front.jpg",
     tags: ["Vinyl", "Now spinning"],
     featured: true,
     images: [
       {
-        "src": "/images/vinyls/winterthrice/back.jpg",
-        "alt": "Winter Thrice vinyl back cover",
-        "caption": ""
-      },
+        src: "/images/vinyls/winterthrice/back.jpg",
+        alt: "Borknagar – Winter Thrice vinyl back cover",
+        caption: "Back cover"
+      }
     ]
   },
+
 
   // Meet & Greet entries
   {
