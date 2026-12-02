@@ -1,21 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import {
-  ArrowDownRight,
-  ArrowRight,
-  Disc3,
-  Flame,
-  Headphones,
-  Ticket,
-} from "lucide-react";
+import { ArrowDownRight, ArrowRight, Flame } from "lucide-react";
 
 import CollectionCard from "../components/CollectionCard";
-import ArchiveItemCard from "../components/ArchiveItemCard";
 import SectionHeading from "../components/SectionHeading";
 import LastFmSection from "../components/LastFmSection";
-import { archiveItems, collections } from "../data/archive";
-import type { ArchiveItem } from "../data/archive";
+import HomeRandomSections from "../components/HomeRandomSections";
+import { collections } from "../data/archive";
 
 export const metadata: Metadata = {
   alternates: {
@@ -23,28 +15,14 @@ export const metadata: Metadata = {
   },
 };
 
-function getInitialFeaturedItems(): ArchiveItem[] {
-  return archiveItems.slice(0, 4);
-}
-
-function getInitialVinylItem(): ArchiveItem | null {
-  const vinylItems = archiveItems.filter(
-    (item) => item.collectionSlug === "vinyl"
-  );
-  return vinylItems[0] ?? null;
-}
-
 export default function HomePage() {
-  const featuredItems = getInitialFeaturedItems();
-  const spinningVinyl = getInitialVinylItem();
-
   return (
     <main id="main-content">
       <section className="hero">
         <div className="hero-backdrop" aria-hidden="true">
           <Image
             src="/images/festival-banner.jpg"
-            alt=""
+            alt="Me at Brutal Assault 2026, standing in front of the main entrance with festival banner behind me."
             fill
             priority
             sizes="100vw"
@@ -166,100 +144,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="featured-section section-pad">
-        <div className="page-wrap">
-          <SectionHeading
-            eyebrow="SELECTED FROM THE ARCHIVE"
-            title="Filed under: unforgettable."
-          >
-            Highlights from the archive across shows, keepsakes, and records.
-          </SectionHeading>
-
-          <div className="archive-item-grid featured-grid">
-            {featuredItems.map((item) => (
-              <ArchiveItemCard key={item.id} item={item} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="now-spinning-section page-wrap section-pad">
-        <div className="spinning-art">
-          {spinningVinyl?.image ? (
-            <Image
-              className="spinning-vinyl-artwork"
-              src={spinningVinyl.image}
-              alt={`${spinningVinyl.title} vinyl artwork`}
-              fill
-              sizes="(max-width: 768px) 100vw, 50vw"
-            />
-          ) : (
-            <div className="record-record">
-              <span className="record-label">
-                INC
-                <br />
-                001
-              </span>
-            </div>
-          )}
-
-          <div className="spinning-caption">
-            <Headphones size={16} aria-hidden="true" /> FROM THE VINYL VAULT
-          </div>
-        </div>
-
-        <div className="spinning-copy">
-          <p className="eyebrow">SIDE A / NOW SPINNING</p>
-
-          {spinningVinyl ? (
-            <>
-              <h2>{spinningVinyl.title}</h2>
-
-              {spinningVinyl.subtitle && (
-                <p className="spinning-subtitle">{spinningVinyl.subtitle}</p>
-              )}
-
-              <p>
-                A spotlight pick from the record collection, connecting physical
-                wax to the nights and albums that stuck.
-              </p>
-
-              <div className="spinning-links">
-                <Link
-                  className="inline-link"
-                  href={`/archive/vinyl/${spinningVinyl.id}`}
-                >
-                  View this record <ArrowRight size={15} aria-hidden="true" />
-                </Link>
-                <Link className="inline-link" href="/archive/vinyl">
-                  View vinyl collection <ArrowRight size={15} aria-hidden="true" />
-                </Link>
-              </div>
-            </>
-          ) : (
-            <>
-              <h2>
-                Not everything
-                <br />
-                belongs in a playlist.
-              </h2>
-
-              <p>
-                Add vinyl records to your archive to bring this section to life.
-              </p>
-            </>
-          )}
-
-          <div className="spinning-meta">
-            <span>
-              <Disc3 size={15} aria-hidden="true" /> ANALOG OBSESSION
-            </span>
-            <span>
-              <Ticket size={15} aria-hidden="true" /> PERSONAL ARCHIVE
-            </span>
-          </div>
-        </div>
-      </section>
+      <HomeRandomSections />
 
       <LastFmSection />
     </main>
@@ -272,20 +157,16 @@ export default function HomePage() {
 // import {
 //   ArrowDownRight,
 //   ArrowRight,
-//   Disc3,
-//   Flame,
-//   Headphones,
-//   Ticket,
-// } from "lucide-react";
+// //   Flame,
+// // // } from "lucide-react";
 
 // import CollectionCard from "../components/CollectionCard";
-// import ArchiveItemCard from "../components/ArchiveItemCard";
-// import SectionHeading from "../components/SectionHeading";
-// import { archiveItems, collections } from "../data/archive";
+// // import SectionHeading from "../components/SectionHeading";
+// import { collections } from "../data/archive";
 // import LastFmSection from "../components/LastFmSection";
+// import HomeRandomSections from "../components/HomeRandomSections";
 
-// import type { ArchiveItem } from "../data/archive";
-// import Image from "next/image";
+// // import Image from "next/image";
 
 // // Fisher-Yates shuffle: returns a randomly ordered copy.
 // function shuffleItems<T>(items: T[]): T[] {

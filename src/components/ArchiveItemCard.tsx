@@ -10,7 +10,7 @@ export default function ArchiveItemCard({ item }: { item: ArchiveItem }) {
       <div className="archive-item-image">
         <Image
           src={item.image}
-          alt=""
+          alt={`${item.id}`}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           className="archive-item-image-media"

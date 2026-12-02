@@ -193,7 +193,7 @@ export default function FestivalCupsPage() {
         <div className="archive-hero-art" aria-hidden="true">
           <Image
             src="/images/cups-main.jpg"
-            alt=""
+            alt="Festival cups collection"
             fill
             priority
             sizes="(max-width: 768px) 100vw, 1240px"

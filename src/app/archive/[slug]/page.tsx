@@ -69,7 +69,7 @@ async function CollectionBody({
         <div className="archive-hero-art" aria-hidden="true">
           <Image
             src={collection.image}
-            alt=""
+            alt={collection.title}
             fill
             priority
             sizes="(max-width: 768px) 100vw, 1240px"

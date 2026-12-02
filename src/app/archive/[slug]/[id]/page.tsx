@@ -27,25 +27,38 @@ export async function generateMetadata({
   const canonicalUrl = `${base}/archive/${slug}/${id}`;
 
   if (!item || !collection) {
+    const description = "Explore this entry in the INCINERATOR personal metal archive, documenting festivals, concerts, and live music memories.";
     return {
       title: "Archive entry",
+      description,
       alternates: {
         canonical: canonicalUrl,
       },
     };
   }
 
+  // Some older archive records have no hand-written description yet. Always
+  // provide a useful, unique fallback so every detail page has a meta description.
+  const description = item.description?.trim()
+    || `${item.title} — ${item.subtitle.toLowerCase()} in ${item.location} (${item.year}). Part of the INCINERATOR personal metal archive, documenting live music, festivals, and unforgettable memories.`;
+
   return {
     title: item.title,
-    description: item.description,
+    description,
     alternates: {
       canonical: canonicalUrl,
     },
     openGraph: {
       title: item.title,
-      description: item.description,
+      description,
       url: canonicalUrl,
       images: item.image ? [{ url: item.image, alt: `${item.title} at ${item.location}` }] : undefined,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: item.title,
+      description,
+      images: item.image ? [item.image] : undefined,
     },
   };
 }
@@ -58,6 +71,8 @@ async function ArchiveDetailContent({ params }: { params: Promise<{ slug: string
   if (!item || !collection) notFound();
 
   const related = archiveItems.filter((entry) => entry.collectionSlug === slug && entry.id !== id).slice(0, 3);
+  const displayDescription = item.description?.trim()
+    || `${item.title} — ${item.subtitle.toLowerCase()} in ${item.location} (${item.year}). Part of the INCINERATOR personal metal archive.`;
 
 // Match each festival archive URL slug against every festival value in
 // bands-seen-live.json. Supports custom aliases for festival name differences.
@@ -102,7 +117,7 @@ async function ArchiveDetailContent({ params }: { params: Promise<{ slug: string
       <Link className="back-link" href={`/archive/${slug}`}><ArrowLeft size={15} /> Back to {collection.title}</Link>
 
       <section className="detail-layout">
-<div className={`detail-art ${slug === "meet-and-greets" ? "detail-art-photo" : ""}`}>
+        <div className={`detail-art ${slug === "meet-and-greets" ? "detail-art-photo" : ""}`}>
           <Image
             src={item.image}
             alt={`${item.title} at ${item.location}`}
@@ -118,7 +133,7 @@ async function ArchiveDetailContent({ params }: { params: Promise<{ slug: string
         <article className="detail-copy">
           <p className="eyebrow">{collection.eyebrow} / {item.subtitle}</p>
           <h1>{item.title}<span>.</span></h1>
-          <p className="detail-description">{item.description}</p>
+          <p className="detail-description">{displayDescription}</p>
 
           <div className="detail-facts">
             <div><CalendarDays size={17} /><span><small>YEAR</small>{item.year}</span></div>

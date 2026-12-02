@@ -48,7 +48,7 @@ export default function BandsSeenLivePage() {
         <div className="archive-hero-art" aria-hidden="true">
           <Image
             src="/images/seen-live-main.jpg"
-            alt=""
+            alt="Powerwolf live with fireworks in front of them, taken from the crowd."
             fill
             priority
             sizes="(max-width: 768px) 100vw, 1240px"

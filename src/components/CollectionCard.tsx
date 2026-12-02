@@ -21,7 +21,7 @@ export default function CollectionCard({
       <div className="collection-card-image">
         <Image
           src={collection.image}
-          alt=""
+          alt={collection.title}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           className="collection-card-image-media"
