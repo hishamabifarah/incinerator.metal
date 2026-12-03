@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import { usePathname } from "next/navigation";
+import { Heart, Guitar, Disc3 } from "lucide-react";
 
 type Counts = { loved_it: number; great_collection: number; keep_it_metal: number };
 const initialCounts: Counts = { loved_it: 0, great_collection: 0, keep_it_metal: 0 };
@@ -21,40 +22,84 @@ export default function VisitorFeedback() {
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState("");
 
-  useEffect(() => {
-    let active = true;
-    fetch("/api/feedback", { cache: "no-store" })
-      .then((response) => response.ok ? response.json() : null)
-      .then((data) => { if (active && data?.counts) setCounts(data.counts); })
-      .catch(() => {});
-    try {
-      setReactionSent(localStorage.getItem("incin-feedback-reaction") === "sent");
-      setFeedbackSent(localStorage.getItem("incin-feedback-message") === "sent");
-    } catch {}
-    return () => { active = false; };
-  }, []);
+useEffect(() => {
+  let active = true;
 
-  async function sendReaction(reaction: keyof Counts) {
-    if (reactionSent || busy) return;
-    setBusy(true);
-    setSelected(reaction);
-    setStatus("");
-    try {
-      const response = await fetch("/api/feedback", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ reaction, pathname }),
-      });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error || "Could not save your reaction.");
-      setCounts((current) => ({ ...current, [reaction]: current[reaction] + 1 }));
+  // Restore saved visitor reaction and feedback state.
+  try {
+    const savedReaction = localStorage.getItem("incin-feedback-reaction");
+    const savedMessage = localStorage.getItem("incin-feedback-message");
+
+    if (
+      savedReaction &&
+      reactions.some((reaction) => reaction.id === savedReaction)
+    ) {
+      setSelected(savedReaction as keyof Counts);
       setReactionSent(true);
-      try { localStorage.setItem("incin-feedback-reaction", "sent"); } catch {}
-      setStatus("Thanks for leaving a mark.");
-    } catch (error) {
-      setStatus(error instanceof Error ? error.message : "Could not save your reaction.");
-    } finally { setBusy(false); }
+    }
+
+    if (savedMessage === "sent") {
+      setFeedbackSent(true);
+    }
+  } catch {}
+
+  // Load public reaction totals.
+  fetch("/api/feedback", { cache: "no-store" })
+    .then((response) => response.ok ? response.json() : null)
+    .then((data) => {
+      if (active && data?.counts) {
+        setCounts(data.counts);
+      }
+    })
+    .catch(() => {});
+
+  return () => {
+    active = false;
+  };
+}, []);
+
+ async function sendReaction(reaction: keyof Counts) {
+  if (reactionSent || busy) return;
+
+  setBusy(true);
+  setStatus("");
+
+  try {
+    const response = await fetch("/api/feedback", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ reaction, pathname }),
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.error || "Could not save your reaction.");
+    }
+
+    setSelected(reaction);
+    setCounts((current) => ({
+      ...current,
+      [reaction]: current[reaction] + 1,
+    }));
+
+    setReactionSent(true);
+
+    try {
+      localStorage.setItem("incin-feedback-reaction", reaction);
+    } catch {}
+
+    setStatus("Thanks for leaving a mark.");
+  } catch (error) {
+    setStatus(
+      error instanceof Error
+        ? error.message
+        : "Could not save your reaction."
+    );
+  } finally {
+    setBusy(false);
   }
+}
 
   async function sendMessage(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -91,7 +136,7 @@ export default function VisitorFeedback() {
           <p>If something here caught your attention, leave a quick reaction. You can also send a suggestion or a note.</p>
         </div>
         <div className="visitor-feedback-actions">
-          <div className="visitor-reactions" aria-label="Choose a reaction">
+          {/* <div className="visitor-reactions" aria-label="Choose a reaction">
             {reactions.map((reaction) => (
               <button key={reaction.id} type="button"
                 className={`visitor-reaction${selected === reaction.id ? " is-selected" : ""}`}
@@ -100,6 +145,31 @@ export default function VisitorFeedback() {
                 <span>{reaction.label}</span><strong>{counts[reaction.id].toLocaleString()}</strong>
               </button>
             ))}
+          </div> */}
+          <div className="visitor-reactions" aria-label="Choose a reaction">
+            {reactions.map((reaction) => {
+              const Icon =
+                reaction.id === "loved_it"
+                  ? Heart
+                  : reaction.id === "keep_it_metal"
+                    ? Guitar
+                    : Disc3;
+
+              return (
+                <button
+                  key={reaction.id}
+                  type="button"
+                  className={`visitor-reaction${selected === reaction.id ? " is-selected" : ""}`}
+                  onClick={() => void sendReaction(reaction.id)}
+                  disabled={reactionSent || busy}
+                  aria-pressed={selected === reaction.id}
+                >
+                  <Icon size={16} aria-hidden="true" />
+                  <span>{reaction.label}</span>
+                  <strong>{counts[reaction.id].toLocaleString()}</strong>
+                </button>
+              );
+            })}
           </div>
           {reactionSent ? <p className="visitor-feedback-note">Your reaction has been counted.</p> : null}
           <form className="visitor-feedback-form" onSubmit={sendMessage}>

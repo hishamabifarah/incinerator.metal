@@ -1,9 +1,11 @@
+import { getSiteUrl } from "../lib/site-url";
+
 export function JsonLd() {
   const structuredData = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
     name: 'Incinerator Metal Archive',
-    url: 'https://incineratormetal.com',
+    url: getSiteUrl(),
     description:
       'Personal heavy metal archive documenting concerts, festivals, vinyl records, and memorabilia from a Lebanese metalhead.',
     inLanguage: 'en',

@@ -4384,6 +4384,13 @@ select:focus-visible {
   align-items: flex-start; gap: 10px; padding: 13px; border: 1px solid var(--line-strong);
   background: rgba(255,255,255,.025); color: var(--text); text-align: left; cursor: pointer;
   transition: border-color .2s, background .2s;
+  flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    min-height: 55px;
+}
+.visitor-reaction strong {
+  margin-left: auto;
 }
 .visitor-reaction:hover:not(:disabled), .visitor-reaction.is-selected {
   border-color: var(--red); background: rgba(224,36,48,.09);
@@ -4420,11 +4427,29 @@ select:focus-visible {
 }
 .admin-feedback-message div { display: flex; justify-content: space-between; gap: 12px; color: #918b87; font-size: 10px; }
 .admin-feedback-message time { flex-shrink: 0; }
-@media (max-width: 700px) {
+@media (max-width: 800px) {
   .visitor-feedback-inner { grid-template-columns: 1fr; gap: 22px; }
   .visitor-reactions { grid-template-columns: 1fr; }
-  .visitor-reaction { min-height: 55px; flex-direction: row; align-items: center; }
+  .visitor-reaction { min-height: 55px; flex-direction: row; align-items: center; justify-content: flex-start; }
   .visitor-feedback-form-bottom { align-items: flex-start; flex-direction: column; }
   .visitor-feedback-form-bottom button { width: 100%; }
   .admin-feedback-message div { flex-direction: column; gap: 4px; }
+  .visitor-reaction strong {
+  margin-left: auto;
+}
+}
+/* Default icon colour */
+.visitor-reaction svg {
+  color: #999;
+  transition: color 180ms ease;
+}
+
+/* Red icon on hover */
+.visitor-reaction:hover:not(:disabled) svg {
+  color: #e53935;
+}
+
+/* Keep icon red when selected */
+.visitor-reaction.is-selected svg {
+  stroke: #e53935 !important;
 }
